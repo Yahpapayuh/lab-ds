@@ -1,0 +1,1883 @@
+{
+  "$description": "Component tokens for Button. Each token aliases a semantic token from theme.css ($value) and records the exact CSS it resolves to ($extensions.ds.css). ds.dark holds the dark-mode override when it differs; ds.verify tells the Storybook contract page how to check the token against the rendered Button.",
+  "$extensions": {
+    "ds": {
+      "contract": "ds.button",
+      "version": "0.1.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "source": "packages/ui/src/styles/theme.css"
+    }
+  },
+  "button": {
+    "variant": {
+      "default": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.primary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "utility": "bg-primary",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.primary-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary-foreground)",
+              "utility": "text-primary-foreground",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.primary} / 80%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--primary) 80%, transparent)",
+              "utility": "hover:bg-primary/80"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{button.variant.default.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary-foreground)"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.default.background}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.default.foreground}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary-foreground)",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{button.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{button.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.secondary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary)",
+              "utility": "bg-secondary",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.secondary-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary-foreground)",
+              "utility": "text-secondary-foreground",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "mix({color.secondary}, {color.foreground} 5%)",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklch, var(--secondary), var(--foreground) 5%)",
+              "utility": "hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{button.variant.secondary.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary-foreground)"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.secondary.background}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary)",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.secondary.foreground}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary-foreground)",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{button.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{button.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        }
+      },
+      "outline": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.background}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--background)",
+              "utility": "bg-background",
+              "dark": {
+                "$value": "transparent",
+                "css": "transparent",
+                "utility": "dark:bg-transparent"
+              },
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$description": "Inherited from the surface (currentColor).",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--border)",
+              "utility": "border-border",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "hover:bg-muted",
+              "dark": {
+                "$value": "{color.input} / 30%",
+                "css": "color-mix(in oklab, var(--input) 30%, transparent)",
+                "utility": "dark:hover:bg-input/30"
+              }
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "utility": "hover:text-foreground"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "aria-expanded:bg-muted",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "utility": "aria-expanded:text-foreground",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{button.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{button.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        }
+      },
+      "ghost": {
+        "background": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$description": "Inherited from the surface (currentColor).",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "hover:bg-muted",
+              "dark": {
+                "$value": "{color.muted} / 50%",
+                "css": "color-mix(in oklab, var(--muted) 50%, transparent)",
+                "utility": "dark:hover:bg-muted/50"
+              }
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "utility": "hover:text-foreground"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "aria-expanded:bg-muted",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "utility": "aria-expanded:text-foreground",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{button.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{button.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        }
+      },
+      "destructive": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.destructive} / 10%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+              "utility": "bg-destructive/10",
+              "dark": {
+                "$value": "{color.destructive} / 20%",
+                "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+                "utility": "dark:bg-destructive/20"
+              },
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.destructive}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--destructive)",
+              "utility": "text-destructive",
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.destructive} / 20%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+              "utility": "hover:bg-destructive/20",
+              "dark": {
+                "$value": "{color.destructive} / 30%",
+                "css": "color-mix(in oklab, var(--destructive) 30%, transparent)",
+                "utility": "dark:hover:bg-destructive/30"
+              }
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{button.variant.destructive.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--destructive)"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.destructive.background}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+              "dark": {
+                "$value": "{color.destructive} / 20%",
+                "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+                "utility": "dark:bg-destructive/20"
+              },
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.destructive.foreground}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--destructive)",
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{color.destructive} / 40%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+              "utility": "focus-visible:border-destructive/40"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{color.destructive} / 20%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+              "utility": "focus-visible:ring-destructive/20",
+              "dark": {
+                "$value": "{color.destructive} / 40%",
+                "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+                "utility": "dark:focus-visible:ring-destructive/40"
+              }
+            }
+          }
+        }
+      },
+      "link": {
+        "background": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.primary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "utility": "text-primary",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{button.variant.link.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)"
+            }
+          }
+        },
+        "background-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.link.background}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "background-color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "foreground-expanded": {
+          "$type": "color",
+          "$value": "{button.variant.link.foreground}",
+          "$description": "Unchanged when expanded.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "color",
+                "state": "aria-expanded"
+              }
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{button.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{button.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        },
+        "text-decoration-hover": {
+          "$type": "other",
+          "$value": "underline",
+          "$extensions": {
+            "ds": {
+              "css": "underline",
+              "utility": "hover:underline"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "xs": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 6)",
+              "utility": "h-6",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "label",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "auto",
+          "$description": "Hugs content.",
+          "$extensions": {
+            "ds": {
+              "css": "auto"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{spacing.2.5}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 2.5)",
+              "utility": "px-2.5",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "label",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{spacing.2}",
+          "$description": "Padding on the side that holds a data-icon.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 2)",
+              "utility": "has-data-[icon=inline-start]:pl-2 has-data-[icon=inline-end]:pr-2",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "icon-start",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.1}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 1)",
+              "utility": "gap-1",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "label",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.xs}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-xs)",
+              "utility": "text-xs",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "label",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.3}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 3)",
+              "utility": "[&_svg:not([class*='size-'])]:size-3",
+              "verify": {
+                "props": {
+                  "size": "xs"
+                },
+                "content": "icon-start",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.7}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 7)",
+              "utility": "h-7",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "label",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "auto",
+          "$description": "Hugs content.",
+          "$extensions": {
+            "ds": {
+              "css": "auto"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{spacing.3}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 3)",
+              "utility": "px-3",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "label",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{spacing.2}",
+          "$description": "Padding on the side that holds a data-icon.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 2)",
+              "utility": "has-data-[icon=inline-start]:pl-2 has-data-[icon=inline-end]:pr-2",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "icon-start",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.1}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 1)",
+              "utility": "gap-1",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "label",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "label",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "sm"
+                },
+                "content": "icon-start",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "default": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 8)",
+              "utility": "h-8",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "label",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "auto",
+          "$description": "Hugs content.",
+          "$extensions": {
+            "ds": {
+              "css": "auto"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{spacing.3}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 3)",
+              "utility": "px-3",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "label",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{spacing.2.5}",
+          "$description": "Padding on the side that holds a data-icon.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 2.5)",
+              "utility": "has-data-[icon=inline-start]:pl-2.5 has-data-[icon=inline-end]:pr-2.5",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "icon-start",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.1.5}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 1.5)",
+              "utility": "gap-1.5",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "label",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "label",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "default"
+                },
+                "content": "icon-start",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.9}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 9)",
+              "utility": "h-9",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "label",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "auto",
+          "$description": "Hugs content.",
+          "$extensions": {
+            "ds": {
+              "css": "auto"
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "px-4",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "label",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{spacing.3}",
+          "$description": "Padding on the side that holds a data-icon.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 3)",
+              "utility": "has-data-[icon=inline-start]:pl-3 has-data-[icon=inline-end]:pr-3",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "icon-start",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{spacing.1.5}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 1.5)",
+              "utility": "gap-1.5",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "label",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "label",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "lg"
+                },
+                "content": "icon-start",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "icon-xs": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 6)",
+              "utility": "size-6",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.6}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 6)",
+              "utility": "size-6",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "property": "width"
+              }
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "0",
+          "$extensions": {
+            "ds": {
+              "css": "0px",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{button.size.icon-xs.padding-inline}",
+          "$description": "Icon sizes have no inline padding.",
+          "$extensions": {
+            "ds": {
+              "css": "0px"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "normal",
+          "$description": "Single child, no gap.",
+          "$extensions": {
+            "ds": {
+              "css": "normal",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.3}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 3)",
+              "utility": "[&_svg:not([class*='size-'])]:size-3",
+              "verify": {
+                "props": {
+                  "size": "icon-xs"
+                },
+                "content": "icon-only",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "icon-sm": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.7}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 7)",
+              "utility": "size-7",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.7}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 7)",
+              "utility": "size-7",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "property": "width"
+              }
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "0",
+          "$extensions": {
+            "ds": {
+              "css": "0px",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{button.size.icon-sm.padding-inline}",
+          "$description": "Icon sizes have no inline padding.",
+          "$extensions": {
+            "ds": {
+              "css": "0px"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "normal",
+          "$description": "Single child, no gap.",
+          "$extensions": {
+            "ds": {
+              "css": "normal",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "icon-sm"
+                },
+                "content": "icon-only",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "icon": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 8)",
+              "utility": "size-8",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.8}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 8)",
+              "utility": "size-8",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "property": "width"
+              }
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "0",
+          "$extensions": {
+            "ds": {
+              "css": "0px",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{button.size.icon.padding-inline}",
+          "$description": "Icon sizes have no inline padding.",
+          "$extensions": {
+            "ds": {
+              "css": "0px"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "normal",
+          "$description": "Single child, no gap.",
+          "$extensions": {
+            "ds": {
+              "css": "normal",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "icon"
+                },
+                "content": "icon-only",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      },
+      "icon-lg": {
+        "height": {
+          "$type": "dimension",
+          "$value": "{spacing.9}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 9)",
+              "utility": "size-9",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "property": "height"
+              }
+            }
+          }
+        },
+        "width": {
+          "$type": "dimension",
+          "$value": "{spacing.9}",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 9)",
+              "utility": "size-9",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "property": "width"
+              }
+            }
+          }
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "0",
+          "$extensions": {
+            "ds": {
+              "css": "0px",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "property": "padding-left"
+              }
+            }
+          }
+        },
+        "padding-inline-icon": {
+          "$type": "dimension",
+          "$value": "{button.size.icon-lg.padding-inline}",
+          "$description": "Icon sizes have no inline padding.",
+          "$extensions": {
+            "ds": {
+              "css": "0px"
+            }
+          }
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "normal",
+          "$description": "Single child, no gap.",
+          "$extensions": {
+            "ds": {
+              "css": "normal",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "property": "column-gap"
+              }
+            }
+          }
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{text.sm}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--text-sm)",
+              "utility": "text-sm",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "property": "font-size"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$type": "dimension",
+          "$value": "{spacing.4}",
+          "$description": "Icon box size unless the icon sets its own size-* class.",
+          "$extensions": {
+            "ds": {
+              "css": "calc(var(--spacing) * 4)",
+              "utility": "[&_svg:not([class*='size-'])]:size-4",
+              "verify": {
+                "props": {
+                  "size": "icon-lg"
+                },
+                "content": "icon-only",
+                "target": "icon",
+                "property": "width"
+              }
+            }
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.2xl}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--radius) * 1.8)",
+          "utility": "rounded-2xl",
+          "verify": {
+            "property": "border-top-left-radius"
+          }
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "ds": {
+          "css": "1px",
+          "utility": "border",
+          "verify": {
+            "property": "border-top-width"
+          }
+        }
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font.sans}",
+      "$description": "Inherited from html (font-sans).",
+      "$extensions": {
+        "ds": {
+          "css": "var(--font-sans)",
+          "verify": {
+            "property": "font-family"
+          }
+        }
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.medium}",
+      "$extensions": {
+        "ds": {
+          "css": "var(--font-weight-medium)",
+          "utility": "font-medium",
+          "verify": {
+            "property": "font-weight"
+          }
+        }
+      }
+    },
+    "focus": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.ring}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--ring)",
+            "utility": "focus-visible:border-ring"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.ring} / 30%",
+        "$extensions": {
+          "ds": {
+            "css": "color-mix(in oklab, var(--ring) 30%, transparent)",
+            "utility": "focus-visible:ring-ring/30"
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$extensions": {
+          "ds": {
+            "css": "3px",
+            "utility": "focus-visible:ring-3"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.destructive}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--destructive)",
+            "utility": "aria-invalid:border-destructive",
+            "dark": {
+              "$value": "{color.destructive} / 50%",
+              "css": "color-mix(in oklab, var(--destructive) 50%, transparent)",
+              "utility": "dark:aria-invalid:border-destructive/50"
+            },
+            "verify": {
+              "state": "aria-invalid",
+              "property": "border-top-color"
+            }
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.destructive} / 20%",
+        "$extensions": {
+          "ds": {
+            "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "utility": "aria-invalid:ring-destructive/20",
+            "dark": {
+              "$value": "{color.destructive} / 40%",
+              "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+              "utility": "dark:aria-invalid:ring-destructive/40"
+            }
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$extensions": {
+          "ds": {
+            "css": "3px",
+            "utility": "aria-invalid:ring-3"
+          }
+        }
+      }
+    },
+    "disabled": {
+      "opacity": {
+        "$type": "number",
+        "$value": "0.5",
+        "$extensions": {
+          "ds": {
+            "css": "0.5",
+            "utility": "disabled:opacity-50",
+            "verify": {
+              "state": "disabled",
+              "property": "opacity"
+            }
+          }
+        }
+      }
+    },
+    "active": {
+      "offset-y": {
+        "$type": "dimension",
+        "$value": "1px",
+        "$description": "Pressed nudge. Skipped when aria-haspopup is set.",
+        "$extensions": {
+          "ds": {
+            "css": "1px",
+            "utility": "active:translate-y-px"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "./contract.schema.json",
+  "id": "ds.badge",
+  "name": "Badge",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A short status or label. Text truncates with an ellipsis and the badge is capped at 10rem, or its container if narrower.",
+  "tokens": "./badge.tokens.json",
+  "semantics": {
+    "element": "span",
+    "role": "generic"
+  },
+  "props": [
+    {
+      "name": "variant",
+      "description": "Visual style.",
+      "type": { "enum": ["default", "secondary", "outline", "ghost", "destructive", "link"] },
+      "default": "default",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": {
+            "default": "Default",
+            "secondary": "Secondary",
+            "outline": "Outline",
+            "ghost": "Ghost",
+            "destructive": "Destructive",
+            "link": "Link"
+          }
+        },
+        "code": { "prop": "variant" }
+      }
+    },
+    {
+      "name": "asChild",
+      "description": "Render the single child element (for example an <a>) instead of a <span>, merging props and styles onto it. Link-only hover styles apply then.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "asChild" }
+      }
+    },
+    {
+      "name": "children",
+      "description": "Badge label, optionally with an icon marked data-icon=\"inline-start\" or \"inline-end\". Text is wrapped in a truncating label and copied to title; an empty string renders nothing.",
+      "type": "text",
+      "default": "Badge",
+      "bindings": {
+        "figma": { "kind": "TEXT", "property": "Label" },
+        "code": { "prop": "children" }
+      }
+    }
+  ],
+  "states": ["hover", "focus-visible", "aria-invalid"],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "background-color": "{badge.variant.{variant}.background}",
+        "color": "{badge.variant.{variant}.foreground}",
+        "border-color": "{badge.variant.{variant}.border}",
+        "border-width": "{badge.border-width}",
+        "border-radius": "{badge.radius}",
+        "height": "{badge.height}",
+        "width": "{badge.width}",
+        "max-width": "{badge.max-width}",
+        "padding-inline": "{badge.padding-inline}",
+        "padding-block": "{badge.padding-block}",
+        "gap": "{badge.gap}",
+        "font-weight": "{badge.font-weight}",
+        "font-size": "{badge.font-size}"
+      },
+      "states": {
+        "hover": {
+          "background-color": "{badge.variant.{variant}.background-hover}",
+          "color": "{badge.variant.{variant}.foreground-hover}"
+        },
+        "focus-visible": {
+          "border-color": "{badge.focus.border}",
+          "ring-color": "{badge.variant.{variant}.focus-ring}",
+          "ring-width": "{badge.focus.ring-width}"
+        },
+        "aria-invalid": {
+          "border-color": "{badge.invalid.border}",
+          "ring-color": "{badge.invalid.ring}"
+        }
+      },
+      "layout": {
+        "display": "inline-flex",
+        "direction": "row",
+        "align": "center",
+        "justify": "center",
+        "wrap": "nowrap"
+      },
+      "parts": {
+        "iconStart": {
+          "description": "Leading icon. Mark it data-icon=\"inline-start\" to tighten the start padding.",
+          "element": "svg",
+          "tokens": {
+            "size": "{badge.icon}",
+            "padding-inline-start": "{badge.padding-inline-icon}"
+          },
+          "visibleWhen": { "child": "svg[data-icon=inline-start]" }
+        },
+        "label": {
+          "description": "data-slot=\"badge-label\". Clips on the x axis only, so stacked marks above the line stay visible.",
+          "element": "span",
+          "content": { "prop": "children" }
+        },
+        "iconEnd": {
+          "description": "Trailing icon. Mark it data-icon=\"inline-end\" to tighten the end padding.",
+          "element": "svg",
+          "tokens": {
+            "size": "{badge.icon}",
+            "padding-inline-end": "{badge.padding-inline-icon}"
+          },
+          "visibleWhen": { "child": "svg[data-icon=inline-end]" }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "truncatedTextHasTitle": true
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": null,
+      "componentSetKey": null,
+      "nodeId": null
+    },
+    "code": {
+      "importPath": "@yuhpapayuh/lab-ds",
+      "export": "Badge",
+      "source": "packages/ui/src/components/Badge/Badge.tsx",
+      "styles": "packages/ui/src/components/Badge/Badge.css",
+      "dataSlot": "badge"
+    }
+  }
+}

@@ -4,10 +4,10 @@
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "dev": "pnpm --filter @yuhpapayuh/lab-ds dev",
+    "dev": "pnpm --filter @lab-ds/storybook storybook",
     "build": "pnpm --filter @yuhpapayuh/lab-ds build",
-    "build-storybook": "pnpm --filter @yuhpapayuh/lab-ds build-storybook",
-    "typecheck": "pnpm --filter @yuhpapayuh/lab-ds typecheck",
+    "build-storybook": "pnpm --filter @lab-ds/storybook build-storybook",
+    "typecheck": "pnpm --filter @yuhpapayuh/lab-ds --filter @lab-ds/storybook typecheck",
     "lint": "pnpm --filter @yuhpapayuh/lab-ds lint",
     "test": "pnpm --filter @yuhpapayuh/lab-ds test",
     "pack:dry": "pnpm -C packages/ui pack --dry-run",

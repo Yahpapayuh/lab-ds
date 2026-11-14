@@ -1,0 +1,766 @@
+{
+  "$description": "Component tokens for Badge. Each token aliases a semantic token from theme.css ($value) and records the exact CSS it resolves to ($extensions.ds.css). ds.dark holds the dark-mode override when it differs; ds.verify tells the Storybook contract page how to check the token against the rendered Badge.",
+  "$extensions": {
+    "ds": {
+      "contract": "ds.badge",
+      "version": "0.1.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "source": "packages/ui/src/styles/theme.css"
+    }
+  },
+  "badge": {
+    "variant": {
+      "default": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.primary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "utility": "bg-primary",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.primary-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary-foreground)",
+              "utility": "text-primary-foreground",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.primary} / 80%",
+          "$description": "Only when the badge renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--primary) 80%, transparent)",
+              "utility": "[a]:hover:bg-primary/80"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{badge.variant.default.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary-foreground)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{badge.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.secondary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary)",
+              "utility": "bg-secondary",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.secondary-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary-foreground)",
+              "utility": "text-secondary-foreground",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "secondary"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.secondary} / 80%",
+          "$description": "Only when the badge renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--secondary) 80%, transparent)",
+              "utility": "[a]:hover:bg-secondary/80"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{badge.variant.secondary.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--secondary-foreground)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{badge.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
+            }
+          }
+        }
+      },
+      "outline": {
+        "background": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "utility": "text-foreground",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--border)",
+              "utility": "border-border",
+              "verify": {
+                "props": {
+                  "variant": "outline"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$description": "Only when the badge renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "[a]:hover:bg-muted"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{color.muted-foreground}",
+          "$description": "Only when the badge renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted-foreground)",
+              "utility": "[a]:hover:text-muted-foreground"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{badge.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
+            }
+          }
+        }
+      },
+      "ghost": {
+        "background": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.foreground}",
+          "$description": "Inherited from the surface (currentColor).",
+          "$extensions": {
+            "ds": {
+              "css": "var(--foreground)",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "ghost"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.muted}",
+          "$description": "Applies on any element, not only links.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted)",
+              "utility": "hover:bg-muted",
+              "dark": {
+                "$value": "{color.muted} / 50%",
+                "css": "color-mix(in oklab, var(--muted) 50%, transparent)",
+                "utility": "dark:hover:bg-muted/50"
+              }
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{color.muted-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--muted-foreground)",
+              "utility": "hover:text-muted-foreground"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{badge.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
+            }
+          }
+        }
+      },
+      "destructive": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.destructive} / 10%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 10%, transparent)",
+              "utility": "bg-destructive/10",
+              "dark": {
+                "$value": "{color.destructive} / 20%",
+                "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+                "utility": "dark:bg-destructive/20"
+              },
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.destructive}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--destructive)",
+              "utility": "text-destructive",
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "destructive"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.destructive} / 20%",
+          "$description": "Only when the badge renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+              "utility": "[a]:hover:bg-destructive/20"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{badge.variant.destructive.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--destructive)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{color.destructive} / 20%",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+              "utility": "focus-visible:ring-destructive/20",
+              "dark": {
+                "$value": "{color.destructive} / 40%",
+                "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+                "utility": "dark:focus-visible:ring-destructive/40"
+              }
+            }
+          }
+        }
+      },
+      "link": {
+        "background": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.primary}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)",
+              "utility": "text-primary",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "transparent",
+          "$extensions": {
+            "ds": {
+              "css": "transparent",
+              "utility": "border-transparent",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{badge.variant.link.background}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "transparent"
+            }
+          }
+        },
+        "foreground-hover": {
+          "$type": "color",
+          "$value": "{badge.variant.link.foreground}",
+          "$description": "Unchanged on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "var(--primary)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{badge.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
+            }
+          }
+        },
+        "decoration-hover": {
+          "$type": "other",
+          "$value": "underline",
+          "$description": "Underlined on hover.",
+          "$extensions": {
+            "ds": {
+              "css": "underline",
+              "utility": "hover:underline"
+            }
+          }
+        },
+        "underline-offset": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$extensions": {
+            "ds": {
+              "css": "4px",
+              "utility": "underline-offset-4",
+              "verify": {
+                "props": {
+                  "variant": "link"
+                },
+                "property": "text-underline-offset"
+              }
+            }
+          }
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{spacing.5}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 5)",
+          "utility": "h-5",
+          "verify": {
+            "content": "label",
+            "property": "height"
+          }
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "auto",
+      "$description": "Hugs content.",
+      "$extensions": {
+        "ds": {
+          "css": "auto",
+          "utility": "w-fit"
+        }
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "min(100%, {spacing.40})",
+      "$description": "10rem, or the container if narrower, so a long status never squeezes the text beside it. A length rather than a share of the container, so a fit-content parent (popover, w-fit row, table cell) never clips the badge. The label ends in an ellipsis.",
+      "$extensions": {
+        "ds": {
+          "css": "min(100%, calc(var(--spacing) * 40))",
+          "utility": "max-w-[min(100%,--spacing(40))]",
+          "verify": {
+            "property": "max-width"
+          }
+        }
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{spacing.2}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 2)",
+          "utility": "px-2",
+          "verify": {
+            "content": "label",
+            "property": "padding-left"
+          }
+        }
+      }
+    },
+    "padding-inline-icon": {
+      "$type": "dimension",
+      "$value": "{spacing.1.5}",
+      "$description": "Padding on the side that holds a data-icon.",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 1.5)",
+          "utility": "has-data-[icon=inline-start]:pl-1.5 has-data-[icon=inline-end]:pr-1.5",
+          "verify": {
+            "content": "icon-start",
+            "property": "padding-left"
+          }
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{spacing.0.5}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 0.5)",
+          "utility": "py-0.5",
+          "verify": {
+            "content": "label",
+            "property": "padding-top"
+          }
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.1}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 1)",
+          "utility": "gap-1",
+          "verify": {
+            "content": "label",
+            "property": "column-gap"
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.2xl}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--radius) * 1.8)",
+          "utility": "rounded-2xl",
+          "verify": {
+            "property": "border-top-left-radius"
+          }
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "ds": {
+          "css": "1px",
+          "utility": "border",
+          "verify": {
+            "property": "border-top-width"
+          }
+        }
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text.xs}",
+      "$extensions": {
+        "ds": {
+          "css": "var(--text-xs)",
+          "utility": "text-xs",
+          "verify": {
+            "property": "font-size"
+          }
+        }
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.medium}",
+      "$extensions": {
+        "ds": {
+          "css": "var(--font-weight-medium)",
+          "utility": "font-medium",
+          "verify": {
+            "property": "font-weight"
+          }
+        }
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{spacing.3}",
+      "$description": "Forced on direct svg children.",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--spacing) * 3)",
+          "utility": "[&>svg]:size-3!",
+          "verify": {
+            "content": "icon-start",
+            "target": "icon",
+            "property": "width"
+          }
+        }
+      }
+    },
+    "focus": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.ring}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--ring)",
+            "utility": "focus-visible:border-ring"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.ring} / 50%",
+        "$extensions": {
+          "ds": {
+            "css": "color-mix(in oklab, var(--ring) 50%, transparent)",
+            "utility": "focus-visible:ring-ring/50"
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$extensions": {
+          "ds": {
+            "css": "3px",
+            "utility": "focus-visible:ring-[3px]"
+          }
+        }
+      }
+    },
+    "invalid": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.destructive}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--destructive)",
+            "utility": "aria-invalid:border-destructive",
+            "verify": {
+              "state": "aria-invalid",
+              "property": "border-top-color"
+            }
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.destructive} / 20%",
+        "$description": "Ring colour while focused. The width comes from the focus ring.",
+        "$extensions": {
+          "ds": {
+            "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
+            "utility": "aria-invalid:ring-destructive/20",
+            "dark": {
+              "$value": "{color.destructive} / 40%",
+              "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
+              "utility": "dark:aria-invalid:ring-destructive/40"
+            }
+          }
+        }
+      }
+    }
+  }
+}

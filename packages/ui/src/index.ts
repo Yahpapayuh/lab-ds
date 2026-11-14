@@ -6,7 +6,7 @@ export {
   badgeVariants,
   type BadgeProps,
   type BadgeVariant,
-} from "./components/ui/badge";
+} from "./components/Badge";
 export {
   Button,
   buttonSizeOptions,
@@ -15,12 +15,12 @@ export {
   type ButtonProps,
   type ButtonSize,
   type ButtonVariant,
-} from "./components/ui/button";
+} from "./components/Button";
 export {
   ProductCard,
   productCardVariantOptions,
   productCardVariants,
   type ProductCardProps,
   type ProductCardVariant,
-} from "./components/ui/product-card";
+} from "./components/ProductCard";
 export { ThemeProvider } from "./components/theme-provider";

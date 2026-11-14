@@ -4,3 +4,5 @@ storybook-static
 .next
 *.tsbuildinfo
 .DS_Store
+
+*storybook.log

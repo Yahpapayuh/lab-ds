@@ -1,0 +1,85 @@
+/*
+ * Button styles. Bundled into dist/theme.css and compiled by the consumer's
+ * Tailwind, so `@apply` resolves against their theme tokens.
+ *
+ * Every rule lives in `@layer components`, below Tailwind's `utilities`
+ * layer, so a consumer's `className="bg-red-500"` always wins without
+ * tailwind-merge. Modifier selectors stay at single-class specificity so the
+ * base rule's state styles (`:focus-visible`, `[aria-invalid]`) still beat a
+ * variant's resting colours, and later modifiers win over the base by order.
+ *
+ * Text sizes use min-h-* and may shrink and wrap, so a long or translated
+ * label never pushes its siblings out of a row. Icon sizes stay square.
+ */
+@layer components {
+  .lab-button {
+    @apply inline-flex max-w-full items-center justify-center rounded-2xl border border-transparent bg-clip-padding text-center text-sm font-medium text-balance wrap-break-word transition-all outline-none select-none;
+    @apply active:not-aria-[haspopup]:translate-y-px;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+    @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+    @apply [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  /* Variants */
+
+  .lab-button--default {
+    @apply bg-primary text-primary-foreground hover:bg-primary/80;
+  }
+
+  .lab-button--outline {
+    @apply border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground;
+    @apply dark:bg-transparent dark:hover:bg-input/30 dark:aria-expanded:bg-muted;
+  }
+
+  .lab-button--secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
+  }
+
+  .lab-button--ghost {
+    @apply hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50;
+  }
+
+  .lab-button--destructive {
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20;
+    @apply dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40;
+  }
+
+  .lab-button--link {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  /* Sizes */
+
+  .lab-button--size-xs {
+    @apply min-h-6 gap-1 px-2.5 py-0.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3;
+  }
+
+  .lab-button--size-sm {
+    @apply min-h-7 gap-1 px-3 py-0.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+  }
+
+  .lab-button--size-default {
+    @apply min-h-8 gap-1.5 px-3 py-1 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5;
+  }
+
+  .lab-button--size-lg {
+    @apply min-h-9 gap-1.5 px-4 py-1 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+  }
+
+  .lab-button--size-icon-xs {
+    @apply size-6 shrink-0 [&_svg:not([class*='size-'])]:size-3;
+  }
+
+  .lab-button--size-icon-sm {
+    @apply size-7 shrink-0;
+  }
+
+  .lab-button--size-icon {
+    @apply size-8 shrink-0;
+  }
+
+  .lab-button--size-icon-lg {
+    @apply size-9 shrink-0;
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "./contract.schema.json",
+  "id": "ds.product-card",
+  "name": "ProductCard",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "A product tile: square image, brand, name (two lines at most) and a formatted price pinned to the bottom so prices line up across a row.",
+  "tokens": "./product-card.tokens.json",
+  "semantics": {
+    "element": "div",
+    "role": "generic"
+  },
+  "props": [
+    {
+      "name": "image",
+      "description": "Image URL. A URL that fails to load shows an empty muted tile instead of a broken-image icon.",
+      "type": "text",
+      "default": null,
+      "bindings": {
+        "figma": { "kind": "INSTANCE_SWAP", "property": "Image" },
+        "code": { "prop": "image" }
+      }
+    },
+    {
+      "name": "imageAlt",
+      "description": "Alt text for the image. Defaults to productName.",
+      "type": "text",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "imageAlt" }
+      }
+    },
+    {
+      "name": "productName",
+      "description": "Product name. Clamped to two lines; the full name is in title.",
+      "type": "text",
+      "default": null,
+      "bindings": {
+        "figma": { "kind": "TEXT", "property": "Product name" },
+        "code": { "prop": "productName" }
+      }
+    },
+    {
+      "name": "brandName",
+      "description": "Brand line above the name, truncated to one line. Omitted when empty.",
+      "type": "text",
+      "default": null,
+      "bindings": {
+        "figma": { "kind": "TEXT", "property": "Brand" },
+        "code": { "prop": "brandName" }
+      }
+    },
+    {
+      "name": "price",
+      "description": "Price as a number. The price line is omitted when it is missing, not finite, or negative.",
+      "type": "number",
+      "default": null,
+      "bindings": {
+        "figma": { "kind": "TEXT", "property": "Price" },
+        "code": { "prop": "price" }
+      }
+    },
+    {
+      "name": "currency",
+      "description": "ISO 4217 code used to format price. An invalid code falls back to \"129.50 code\" instead of throwing.",
+      "type": "text",
+      "default": "USD",
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "currency" }
+      }
+    },
+    {
+      "name": "locale",
+      "description": "BCP 47 locale for the price. Fixed default so server and client render the same string.",
+      "type": "text",
+      "default": "en-US",
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "locale" }
+      }
+    },
+    {
+      "name": "imageLoading",
+      "description": "Loading strategy for the image. Use eager for cards above the fold.",
+      "type": { "enum": ["lazy", "eager"] },
+      "default": "lazy",
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "imageLoading" }
+      }
+    },
+    {
+      "name": "variant",
+      "description": "Visual style.",
+      "type": { "enum": ["default"] },
+      "default": "default",
+      "bindings": {
+        "figma": {
+          "kind": "VARIANT",
+          "property": "Variant",
+          "values": { "default": "Default" }
+        },
+        "code": { "prop": "variant" }
+      }
+    },
+    {
+      "name": "asChild",
+      "description": "Render the single child element (for example <a href=\"…\" />) as the card root, with the image and text placed inside it.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "asChild" }
+      }
+    },
+    {
+      "name": "children",
+      "description": "With asChild, the element to render as. Ignored otherwise.",
+      "type": "node",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "children" }
+      }
+    }
+  ],
+  "states": ["hover", "focus-visible"],
+  "figmaStatePreviews": false,
+  "anatomy": {
+    "root": {
+      "tokens": {
+        "background-color": "{product-card.variant.{variant}.background}",
+        "color": "{product-card.variant.{variant}.foreground}",
+        "border-color": "{product-card.variant.{variant}.border}",
+        "border-width": "{product-card.border-width}",
+        "border-radius": "{product-card.radius}"
+      },
+      "states": {
+        "hover": {
+          "background-color": "{product-card.variant.{variant}.background-hover}"
+        },
+        "focus-visible": {
+          "border-color": "{product-card.variant.{variant}.focus-border}",
+          "ring-color": "{product-card.variant.{variant}.focus-ring}",
+          "ring-width": "{product-card.focus.ring-width}"
+        }
+      },
+      "layout": {
+        "display": "flex",
+        "direction": "column",
+        "align": "stretch",
+        "justify": "start",
+        "wrap": "nowrap"
+      },
+      "parts": {
+        "image": {
+          "description": "data-slot=\"product-card-image\". An <img>, or a role=\"img\" <div> with data-state=\"error\" when the URL fails.",
+          "element": "img",
+          "tokens": {
+            "aspect-ratio": "{product-card.image.aspect-ratio}",
+            "background-color": "{product-card.image.background}",
+            "object-fit": "{product-card.image.object-fit}"
+          },
+          "content": { "prop": "image" }
+        },
+        "body": {
+          "description": "data-slot=\"product-card-body\". Column that holds the text.",
+          "element": "div",
+          "tokens": {
+            "padding": "{product-card.body.padding}",
+            "gap": "{product-card.body.gap}"
+          }
+        },
+        "brand": {
+          "description": "data-slot=\"product-card-brand\". One line, uppercase.",
+          "element": "span",
+          "tokens": {
+            "color": "{product-card.brand.foreground}",
+            "font-size": "{product-card.brand.font-size}",
+            "font-weight": "{product-card.brand.font-weight}",
+            "letter-spacing": "{product-card.brand.letter-spacing}",
+            "text-transform": "{product-card.brand.text-transform}"
+          },
+          "content": { "prop": "brandName" },
+          "visibleWhen": { "prop": "brandName" }
+        },
+        "name": {
+          "description": "data-slot=\"product-card-name\". Two lines at most.",
+          "element": "span",
+          "tokens": {
+            "font-family": "{product-card.name.font-family}",
+            "font-size": "{product-card.name.font-size}",
+            "font-weight": "{product-card.name.font-weight}",
+            "line-height": "{product-card.name.line-height}",
+            "line-clamp": "{product-card.name.max-lines}"
+          },
+          "content": { "prop": "productName" }
+        },
+        "price": {
+          "description": "data-slot=\"product-card-price\". Pinned to the bottom of the body.",
+          "element": "span",
+          "tokens": {
+            "font-size": "{product-card.price.font-size}",
+            "font-weight": "{product-card.price.font-weight}",
+            "font-variant-numeric": "{product-card.price.numeric}",
+            "padding-top": "{product-card.price.padding-top}",
+            "margin-top": "{product-card.price.margin-top}"
+          },
+          "content": { "prop": "price" },
+          "visibleWhen": { "prop": "price" }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "focusVisible": true,
+    "contrast": "AA",
+    "imageAltDefaultsToName": true,
+    "truncatedTextHasTitle": true
+  },
+  "anchors": {
+    "figma": {
+      "fileKey": null,
+      "componentSetKey": null,
+      "nodeId": null
+    },
+    "code": {
+      "importPath": "@yuhpapayuh/lab-ds",
+      "export": "ProductCard",
+      "source": "packages/ui/src/components/ProductCard/ProductCard.tsx",
+      "styles": "packages/ui/src/components/ProductCard/ProductCard.css",
+      "dataSlot": "product-card"
+    }
+  }
+}
