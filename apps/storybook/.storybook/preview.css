@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/theme.css";
+
+/* theme.css's own @source targets dist/*.js; in dev we scan the source. */
+@source "../../../packages/ui/src";
+@source "../stories";
+@source "../contracts";
+
+/* The consuming app supplies fonts (see theme.css); use a system stack here. */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+}

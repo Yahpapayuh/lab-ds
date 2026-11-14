@@ -8,17 +8,18 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 Stack: pnpm workspace · tsup · Tailwind CSS v4 · Radix (`radix-ui`) · class-variance-authority · Storybook · Vitest + React Testing Library · Changesets · Next.js (example consumer app). React 19 only (peer `^19`), so components take `ref` as a normal prop and never use `forwardRef`.
 
-Layout: the repo root is a private pnpm workspace root (it only holds root scripts, `.changeset/` and `@changesets/cli`). The published package lives in `packages/ui/`, and `examples/next/` consumes it. Paths below under Architecture and Packaging are relative to `packages/ui/`.
+Layout: the repo root is a private pnpm workspace root (it only holds root scripts, `.changeset/` and `@changesets/cli`). The published package lives in `packages/ui/`. `apps/storybook/` (Storybook) and `examples/next/` (Next.js) are private apps that consume it. Paths below under Architecture and Packaging are relative to `packages/ui/`.
 
 ## Commands
 
-Run from the repo root. Root scripts forward to the package with `pnpm --filter @yuhpapayuh/lab-ds <script>`.
+Run from the repo root. Root scripts forward to a workspace package with `pnpm --filter <name> <script>` (`@yuhpapayuh/lab-ds` for the library, `@lab-ds/storybook` for Storybook).
 
 ```bash
 pnpm install
-pnpm dev              # Storybook on :6006 (main dev loop)
+pnpm dev              # Storybook (apps/storybook) on :6006, the main dev loop
+pnpm build-storybook  # static Storybook → apps/storybook/storybook-static/
 pnpm build            # tsup → packages/ui/dist/ (ESM + CJS + .d.ts) and copies dist/theme.css
-pnpm typecheck        # tsc --noEmit
+pnpm typecheck        # tsc --noEmit in packages/ui and apps/storybook
 pnpm lint
 pnpm test             # vitest run
 pnpm pack:dry         # list the files the package would publish
@@ -38,10 +39,10 @@ pnpm only runs dependency install scripts listed under `allowBuilds` in `pnpm-wo
 
 ## Architecture
 
-- `src/components/ui/<name>.tsx`: one component family per file, adapted from shadcn. Colocate `<name>.stories.tsx` and `<name>.test.tsx`. tsup only bundles what `src/index.ts` imports, so these never reach `dist/`.
+- `src/components/ui/<name>.tsx`: one component family per file, adapted from shadcn. Colocate `<name>.test.tsx` (tsup only bundles what `src/index.ts` imports, so tests never reach `dist/`). Stories live in `apps/storybook`, not here.
 - `src/lib/utils.ts`: `cn()` (clsx + tailwind-merge). Every component merges the consumer's `className` through it.
 - `src/index.ts`: **the public API.** Anything not exported here is private. Removing or renaming an export, a prop, or a variant value is a breaking change (major changeset).
-- `src/styles/theme.css`: design tokens as CSS variables (`:root` and `.dark`, OKLCH, shadcn names like `--primary`, `--muted-foreground`) mapped to Tailwind with `@theme inline`, plus the `dark` custom variant. Published as `@yuhpapayuh/lab-ds/theme.css`. Storybook loads it through `.storybook/preview.css`.
+- `src/styles/theme.css`: design tokens as CSS variables (`:root` and `.dark`, OKLCH, shadcn names like `--primary`, `--muted-foreground`) mapped to Tailwind with `@theme inline`, plus the `dark` custom variant. Published as `@yuhpapayuh/lab-ds/theme.css`. Storybook loads it through `apps/storybook/.storybook/preview.css`.
 
 ### Adapting shadcn components
 
@@ -60,15 +61,33 @@ shadcn source is written for apps, so these changes are needed before it can shi
 - **Consumer Tailwind setup is two imports:** `@import "tailwindcss";` and `@import "@yuhpapayuh/lab-ds/theme.css";`. `theme.css` has `@source "./*.js"`, resolved relative to `dist/theme.css`, so Tailwind scans our compiled JS without consumer config. Because Tailwind finds classes by scanning text, keep class names as complete static strings (no `` `bg-${color}` ``).
 - In `package.json` `exports`, list `types` first in each condition. CSS is listed in `sideEffects` so bundlers don't drop it.
 
+## Storybook (`apps/storybook`)
+
+A private workspace app (`@lab-ds/storybook`) and the place to develop and document components. One `<Name>.stories.tsx` per component family in `apps/storybook/stories/`.
+
+- Stories import only from `@yuhpapayuh/lab-ds`, so they can only use the public API. `.storybook/main.ts` aliases that name to `packages/ui/src/index.ts` (and `tsconfig.json` `paths` matches), so library edits hot-reload without a build.
+- `.storybook/preview.css` is the consumer setup plus `@source` lines for the library source and the stories, and defines `--font-sans` (consumer apps normally supply it). Theme toolbar toggles the `.dark` class.
+- Cover every prop with a control (Playground story) and every state: each variant and size, `disabled`, `aria-invalid`, `aria-expanded`, `asChild`. Use `play` functions from `storybook/test` for behaviour (clicks, focus, `asChild` output).
+- Addons: docs (autodocs on by default) and a11y (violations show in the panel, `test: "todo"`).
+
+### Contracts (`apps/storybook/contracts`)
+
+Each component can have two JSON contracts, shown under **Contracts/<Name>** in Storybook. Button has both so far.
+
+- `<name>.contract.json` (component level, validated by `contract.schema.json`): props with Figma and code bindings, states, anatomy, a11y and anchors. Anatomy values are component-token references such as `{button.variant.{variant}.background}`; `{variant}`/`{size}` stand for the prop value.
+- `<name>.tokens.json` (component-token level, DTCG-style): every component token's `$value` aliases a semantic token (`{color.primary}`) or another component token. `$extensions.ds` holds the exact `css` from `theme.css`, the Tailwind `utility`, a `dark` override when dark mode differs, and a `verify` spec (props, state, content, CSS property) for checking it.
+- The pages render the real component and compare computed styles with the contract in light and dark mode, plus enum values, defaults, semantics and docgen props. A ✗ means the contract and the code disagree: fix whichever is wrong. When a variant, size or class changes in a component, update both JSON files in the same PR.
+- `button.tsx` wires a component's JSON to `ComponentContract` / `TokenContract`; copy it for the next component.
+
 ## Next.js example app (`examples/next`)
 
-A Next.js App Router app in the pnpm workspace (`pnpm-workspace.yaml` lists `packages/*` and `examples/*`). It installs the library as `"@yuhpapayuh/lab-ds": "workspace:*"` and sets `"private": true`, so it is never published. Its job is to be a real consumer:
+A Next.js App Router app in the pnpm workspace (`pnpm-workspace.yaml` lists `packages/*`, `apps/*` and `examples/*`). It installs the library as `"@yuhpapayuh/lab-ds": "workspace:*"` and sets `"private": true`, so it is never published. Its job is to be a real consumer:
 
 - Import only from `@yuhpapayuh/lab-ds`, never from `../../packages/ui/src`. The app must exercise `dist/` and the `exports` map exactly as npm users would. A missing export or a broken `exports` entry should fail here first.
 - `app/globals.css` uses the exact consumer Tailwind setup above. If that setup has to change, the consumer instructions in the README must change too.
 - `app/page.tsx` renders components from a Server Component. `app/counter.tsx` is a Client Component with state and handlers. Add interactive components (Dialog, Dropdown, etc.) to both kinds of page. If one breaks with a "use client" error, the fix belongs in the library build, not in the example.
-- Storybook stays the place to develop and document components. The example app is for integration checks only. Keep it small.
+- Storybook (`apps/storybook`) stays the place to develop and document components. The example app is for integration checks only. Keep it small.
 
 ## Releases
 
-Every PR with a user-facing change includes a changeset (`pnpm changeset`). Changesets bumps versions, writes `CHANGELOG.md` and publishes to npm (`pnpm release` builds, then runs `changeset publish`). Keep `version` in `packages/ui/package.json` under Changesets' control. The example app is private and `.changeset/config.json` sets `privatePackages` so it is never versioned or tagged.
+Every PR with a user-facing change includes a changeset (`pnpm changeset`). Changesets bumps versions, writes `CHANGELOG.md` and publishes to npm (`pnpm release` builds, then runs `changeset publish`). Keep `version` in `packages/ui/package.json` under Changesets' control. The example app and Storybook are private, and `.changeset/config.json` sets `privatePackages` so they are never versioned or tagged.

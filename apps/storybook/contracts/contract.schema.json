@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lab-ds/contracts/contract.schema.json",
+  "title": "lab-ds component contract",
+  "description": "Component-level contract: public props, states, anatomy (as references to component tokens), a11y and anchors in Figma and code.",
+  "type": "object",
+  "required": ["id", "name", "version", "status", "description", "semantics", "props", "states", "anatomy", "a11y", "anchors"],
+  "additionalProperties": false,
+  "definitions": {
+    "tokenRef": {
+      "type": "string",
+      "description": "Reference to a component token. {variant} and {size} are replaced by the current prop value.",
+      "pattern": "^\\{[a-z0-9.{}-]+\\}$"
+    },
+    "tokenMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/tokenRef" }
+    },
+    "figmaBinding": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["kind", "property"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["VARIANT", "BOOLEAN", "TEXT", "INSTANCE_SWAP"] },
+            "property": { "type": "string" },
+            "values": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        }
+      ]
+    },
+    "prop": {
+      "type": "object",
+      "required": ["name", "description", "type", "default", "bindings"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "type": {
+          "oneOf": [
+            { "enum": ["boolean", "text", "number", "node"] },
+            {
+              "type": "object",
+              "required": ["enum"],
+              "additionalProperties": false,
+              "properties": { "enum": { "type": "array", "items": { "type": "string" }, "minItems": 1 } }
+            }
+          ]
+        },
+        "default": {},
+        "bindings": {
+          "type": "object",
+          "required": ["figma", "code"],
+          "additionalProperties": false,
+          "properties": {
+            "figma": { "$ref": "#/definitions/figmaBinding" },
+            "code": {
+              "type": "object",
+              "required": ["prop"],
+              "additionalProperties": false,
+              "properties": { "prop": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["element"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string" },
+        "element": { "type": "string" },
+        "tokens": { "$ref": "#/definitions/tokenMap" },
+        "content": {
+          "type": "object",
+          "required": ["prop"],
+          "properties": { "prop": { "type": "string" } }
+        },
+        "icon": {
+          "type": "object",
+          "properties": { "asset": { "type": "string" }, "size": { "type": "number" } }
+        },
+        "animation": { "type": "string" },
+        "visibleWhen": {
+          "type": "object",
+          "properties": { "prop": { "type": "string" }, "child": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^ds\\.[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["draft", "beta", "stable", "deprecated"] },
+    "description": { "type": "string" },
+    "tokens": { "type": "string", "description": "Path to this component's token contract." },
+    "semantics": {
+      "type": "object",
+      "required": ["element", "role"],
+      "properties": { "element": { "type": "string" }, "role": { "type": "string" } }
+    },
+    "props": { "type": "array", "items": { "$ref": "#/definitions/prop" } },
+    "states": {
+      "type": "array",
+      "items": { "enum": ["hover", "active", "focus-visible", "disabled", "aria-invalid", "aria-expanded", "loading"] },
+      "uniqueItems": true
+    },
+    "figmaStatePreviews": { "type": "boolean" },
+    "anatomy": {
+      "type": "object",
+      "required": ["root"],
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "object",
+          "required": ["tokens"],
+          "additionalProperties": false,
+          "properties": {
+            "tokens": { "$ref": "#/definitions/tokenMap" },
+            "states": { "type": "object", "additionalProperties": { "$ref": "#/definitions/tokenMap" } },
+            "layout": {
+              "type": "object",
+              "properties": {
+                "display": { "type": "string" },
+                "direction": { "enum": ["row", "column"] },
+                "align": { "type": "string" },
+                "justify": { "type": "string" },
+                "wrap": { "enum": ["wrap", "nowrap"] }
+              }
+            },
+            "parts": { "type": "object", "additionalProperties": { "$ref": "#/definitions/part" } }
+          }
+        }
+      }
+    },
+    "a11y": {
+      "type": "object",
+      "properties": {
+        "focusVisible": { "type": "boolean" },
+        "minHitArea": { "type": "number", "description": "Smallest hit area in px across all sizes." },
+        "contrast": { "enum": ["AA", "AAA"] },
+        "iconOnlyRequiresLabel": { "type": "boolean" }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "properties": {
+        "figma": {
+          "type": "object",
+          "properties": {
+            "fileKey": { "type": ["string", "null"] },
+            "componentSetKey": { "type": ["string", "null"] },
+            "nodeId": { "type": ["string", "null"] }
+          }
+        },
+        "code": {
+          "type": "object",
+          "required": ["importPath", "export"],
+          "properties": {
+            "importPath": { "type": "string" },
+            "export": { "type": "string" },
+            "source": { "type": "string" },
+            "dataSlot": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
