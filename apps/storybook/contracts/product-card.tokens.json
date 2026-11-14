@@ -1,0 +1,452 @@
+{
+  "$description": "Component tokens for ProductCard: the root card plus its image, body, brand, name and price parts. Each token aliases a semantic token from theme.css ($value) and records the exact CSS it resolves to ($extensions.ds.css); ds.verify tells the Storybook contract page which part to check against the rendered card.",
+  "$extensions": {
+    "ds": {
+      "contract": "ds.product-card",
+      "version": "0.1.0",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "source": "packages/ui/src/styles/theme.css"
+    }
+  },
+  "product-card": {
+    "variant": {
+      "default": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.card}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--card)",
+              "utility": "bg-card",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "background-color"
+              }
+            }
+          }
+        },
+        "foreground": {
+          "$type": "color",
+          "$value": "{color.card-foreground}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--card-foreground)",
+              "utility": "text-card-foreground",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "color"
+              }
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--border)",
+              "utility": "border-border",
+              "verify": {
+                "props": {
+                  "variant": "default"
+                },
+                "property": "border-top-color"
+              }
+            }
+          }
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.muted} / 50%",
+          "$description": "Only when the card renders as a link (asChild with <a>).",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--muted) 50%, transparent)",
+              "utility": "[a]:hover:bg-muted/50"
+            }
+          }
+        },
+        "focus-border": {
+          "$type": "color",
+          "$value": "{product-card.focus.border}",
+          "$extensions": {
+            "ds": {
+              "css": "var(--ring)"
+            }
+          }
+        },
+        "focus-ring": {
+          "$type": "color",
+          "$value": "{product-card.focus.ring}",
+          "$extensions": {
+            "ds": {
+              "css": "color-mix(in oklab, var(--ring) 30%, transparent)"
+            }
+          }
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}",
+      "$extensions": {
+        "ds": {
+          "css": "calc(var(--radius) * 1.4)",
+          "utility": "rounded-xl",
+          "verify": {
+            "property": "border-top-left-radius"
+          }
+        }
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "ds": {
+          "css": "1px",
+          "utility": "border",
+          "verify": {
+            "property": "border-top-width"
+          }
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "100%",
+      "$description": "Fills its grid cell or container.",
+      "$extensions": {
+        "ds": {
+          "css": "100%",
+          "utility": "w-full"
+        }
+      }
+    },
+    "focus": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.ring}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--ring)",
+            "utility": "focus-visible:border-ring"
+          }
+        }
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{color.ring} / 30%",
+        "$extensions": {
+          "ds": {
+            "css": "color-mix(in oklab, var(--ring) 30%, transparent)",
+            "utility": "focus-visible:ring-ring/30"
+          }
+        }
+      },
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$extensions": {
+          "ds": {
+            "css": "3px",
+            "utility": "focus-visible:ring-3"
+          }
+        }
+      }
+    },
+    "image": {
+      "aspect-ratio": {
+        "$type": "other",
+        "$value": "1 / 1",
+        "$description": "Square, so cards in a row line up.",
+        "$extensions": {
+          "ds": {
+            "css": "1 / 1",
+            "utility": "aspect-square",
+            "verify": {
+              "target": "product-card-image",
+              "property": "aspect-ratio"
+            }
+          }
+        }
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{color.muted}",
+        "$description": "Shows while loading and as the empty tile when the image fails.",
+        "$extensions": {
+          "ds": {
+            "css": "var(--muted)",
+            "utility": "bg-muted",
+            "verify": {
+              "target": "product-card-image",
+              "property": "background-color"
+            }
+          }
+        }
+      },
+      "object-fit": {
+        "$type": "other",
+        "$value": "cover",
+        "$extensions": {
+          "ds": {
+            "css": "cover",
+            "utility": "object-cover",
+            "verify": {
+              "target": "product-card-image",
+              "property": "object-fit"
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{spacing.4}",
+        "$extensions": {
+          "ds": {
+            "css": "calc(var(--spacing) * 4)",
+            "utility": "p-4",
+            "verify": {
+              "target": "product-card-body",
+              "property": "padding-left"
+            }
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.1}",
+        "$extensions": {
+          "ds": {
+            "css": "calc(var(--spacing) * 1)",
+            "utility": "gap-1",
+            "verify": {
+              "target": "product-card-body",
+              "property": "row-gap"
+            }
+          }
+        }
+      }
+    },
+    "brand": {
+      "foreground": {
+        "$type": "color",
+        "$value": "{color.muted-foreground}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--muted-foreground)",
+            "utility": "text-muted-foreground",
+            "verify": {
+              "target": "product-card-brand",
+              "property": "color"
+            }
+          }
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{text.xs}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--text-xs)",
+            "utility": "text-xs",
+            "verify": {
+              "target": "product-card-brand",
+              "property": "font-size"
+            }
+          }
+        }
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--font-weight-medium)",
+            "utility": "font-medium",
+            "verify": {
+              "target": "product-card-brand",
+              "property": "font-weight"
+            }
+          }
+        }
+      },
+      "letter-spacing": {
+        "$type": "dimension",
+        "$value": "{tracking.wide}",
+        "$description": "0.025em of the brand's font size.",
+        "$extensions": {
+          "ds": {
+            "css": "var(--tracking-wide)",
+            "utility": "tracking-wide"
+          }
+        }
+      },
+      "text-transform": {
+        "$type": "other",
+        "$value": "uppercase",
+        "$extensions": {
+          "ds": {
+            "css": "uppercase",
+            "utility": "uppercase",
+            "verify": {
+              "target": "product-card-brand",
+              "property": "text-transform"
+            }
+          }
+        }
+      }
+    },
+    "name": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{font.heading}",
+        "$description": "Supplied by the consuming app.",
+        "$extensions": {
+          "ds": {
+            "css": "var(--font-heading)",
+            "utility": "font-heading",
+            "verify": {
+              "target": "product-card-name",
+              "property": "font-family"
+            }
+          }
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{text.sm}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--text-sm)",
+            "utility": "text-sm",
+            "verify": {
+              "target": "product-card-name",
+              "property": "font-size"
+            }
+          }
+        }
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--font-weight-semibold)",
+            "utility": "font-semibold",
+            "verify": {
+              "target": "product-card-name",
+              "property": "font-weight"
+            }
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{leading.normal}",
+        "$description": "1.5 × the name's font size.",
+        "$extensions": {
+          "ds": {
+            "css": "var(--leading-normal)",
+            "utility": "leading-normal"
+          }
+        }
+      },
+      "max-lines": {
+        "$type": "number",
+        "$value": "2",
+        "$description": "Longer names end in an ellipsis on the second line.",
+        "$extensions": {
+          "ds": {
+            "css": "2",
+            "utility": "line-clamp-2",
+            "verify": {
+              "target": "product-card-name",
+              "property": "-webkit-line-clamp"
+            }
+          }
+        }
+      }
+    },
+    "price": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{text.base}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--text-base)",
+            "utility": "text-base",
+            "verify": {
+              "target": "product-card-price",
+              "property": "font-size"
+            }
+          }
+        }
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$extensions": {
+          "ds": {
+            "css": "var(--font-weight-semibold)",
+            "utility": "font-semibold",
+            "verify": {
+              "target": "product-card-price",
+              "property": "font-weight"
+            }
+          }
+        }
+      },
+      "numeric": {
+        "$type": "other",
+        "$value": "tabular-nums",
+        "$description": "Digits share one width so prices line up.",
+        "$extensions": {
+          "ds": {
+            "css": "tabular-nums",
+            "utility": "tabular-nums",
+            "verify": {
+              "target": "product-card-price",
+              "property": "font-variant-numeric"
+            }
+          }
+        }
+      },
+      "padding-top": {
+        "$type": "dimension",
+        "$value": "{spacing.1}",
+        "$extensions": {
+          "ds": {
+            "css": "calc(var(--spacing) * 1)",
+            "utility": "pt-1",
+            "verify": {
+              "target": "product-card-price",
+              "property": "padding-top"
+            }
+          }
+        }
+      },
+      "margin-top": {
+        "$type": "dimension",
+        "$value": "auto",
+        "$description": "Pins the price to the bottom so prices line up across a row.",
+        "$extensions": {
+          "ds": {
+            "css": "auto",
+            "utility": "mt-auto"
+          }
+        }
+      }
+    }
+  }
+}

@@ -61,6 +61,7 @@ export function ComponentContract({
   samples,
   checks,
   renderPreview,
+  initialProps,
 }: {
   contract: Contract;
   tokens: TokenFile;
@@ -72,6 +73,8 @@ export function ComponentContract({
   samples: Record<string, ReactNode>;
   checks: (get: (key: string) => HTMLElement | null) => CheckResult[];
   renderPreview: (props: Record<string, unknown>, state: PreviewState) => ReactNode;
+  /** Starting values for the live preview, over the contract defaults (for required props with no default). */
+  initialProps?: Record<string, unknown>;
 }) {
   const enumProps = contract.props.filter((p) => typeof p.type === "object");
   const contractEnums = Object.fromEntries(
@@ -128,7 +131,7 @@ export function ComponentContract({
     (path) => !resolveChain(tokens, path),
   );
   staticChecks.push({
-    label: "Every anatomy token reference resolves for every variant and size",
+    label: "Every anatomy token reference resolves for every prop value",
     ok: missing.length === 0,
     detail: missing.length ? `missing: ${missing.join(", ")}` : null,
   });
@@ -146,7 +149,11 @@ export function ComponentContract({
   }, []);
 
   // ---- live preview ----
-  const initial = Object.fromEntries(contract.props.map((p) => [p.name, p.default]));
+  const initial = { ...Object.fromEntries(contract.props.map((p) => [p.name, p.default])), ...initialProps };
+  const previewStates: PreviewState[] = [
+    "rest",
+    ...(["disabled", "aria-invalid", "aria-expanded"] as const).filter((s) => contract.states.includes(s)),
+  ];
   const [props, setProps] = useState<Record<string, unknown>>(initial);
   const [state, setState] = useState<PreviewState>("rest");
   const vars = Object.fromEntries(
@@ -195,7 +202,7 @@ export function ComponentContract({
 
   return (
     <Page>
-      <div ref={sampleRef} aria-hidden inert style={{ position: "absolute", left: -10000, top: 0 }}>
+      <div ref={sampleRef} aria-hidden inert style={{ position: "absolute", left: -10000, top: 0, width: 1000 }}>
         {Object.entries(samples).map(([key, node]) => (
           <div key={key} data-sample={key}>
             {node}
@@ -314,6 +321,16 @@ export function ComponentContract({
                   onChange={(e) => setProps({ ...props, [p.name]: e.target.value })}
                 />
               </label>
+            ) : p.type === "number" ? (
+              <label key={p.name} className="grid gap-1 text-xs text-muted-foreground">
+                {p.name}
+                <input
+                  type="number"
+                  className="w-28 rounded-md border border-input bg-background px-2 py-1 text-sm text-foreground"
+                  value={props[p.name] == null ? "" : String(props[p.name])}
+                  onChange={(e) => setProps({ ...props, [p.name]: e.target.value === "" ? null : Number(e.target.value) })}
+                />
+              </label>
             ) : null,
           )}
           <label className="grid gap-1 text-xs text-muted-foreground">
@@ -323,7 +340,7 @@ export function ComponentContract({
               value={state}
               onChange={(e) => setState(e.target.value as PreviewState)}
             >
-              {(["rest", "disabled", "aria-invalid", "aria-expanded"] as const).map((s) => (
+              {previewStates.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>

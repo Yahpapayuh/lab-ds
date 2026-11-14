@@ -73,10 +73,10 @@ A private workspace app (`@lab-ds/storybook`) and the place to develop and docum
 
 ### Contracts (`apps/storybook/contracts`)
 
-Each component can have two JSON contracts, shown under **Contracts/<Name>** in Storybook. Button has both so far.
+Each component has two JSON contracts, shown under **Contracts/<Name>** in Storybook (Button, Badge and ProductCard so far).
 
 - `<name>.contract.json` (component level, validated by `contract.schema.json`): props with Figma and code bindings, states, anatomy, a11y and anchors. Anatomy values are component-token references such as `{button.variant.{variant}.background}`; `{variant}`/`{size}` stand for the prop value.
-- `<name>.tokens.json` (component-token level, DTCG-style): every component token's `$value` aliases a semantic token (`{color.primary}`) or another component token. `$extensions.ds` holds the exact `css` from `theme.css`, the Tailwind `utility`, a `dark` override when dark mode differs, and a `verify` spec (props, state, content, CSS property) for checking it.
+- `<name>.tokens.json` (component-token level, DTCG-style): every component token's `$value` aliases a semantic token (`{color.primary}`) or another component token. `$extensions.ds` holds the exact `css` from `theme.css`, the Tailwind `utility`, a `dark` override when dark mode differs, and a `verify` spec (props, state, content, CSS property, and `target`: root, `icon` or a part's `data-slot`) for checking it.
 - The pages render the real component and compare computed styles with the contract in light and dark mode, plus enum values, defaults, semantics and docgen props. A ✗ means the contract and the code disagree: fix whichever is wrong. When a variant, size or class changes in a component, update both JSON files in the same PR.
 - `button.tsx` wires a component's JSON to `ComponentContract` / `TokenContract`; copy it for the next component.
 

@@ -4,8 +4,10 @@
 export type VerifySpec = {
   props?: Record<string, string>;
   state?: "disabled" | "aria-invalid" | "aria-expanded";
-  content?: "label" | "icon-start" | "icon-only";
-  target?: "root" | "icon";
+  /** What to render inside the component. Each component's renderCase decides what a value means. */
+  content?: string;
+  /** "root" (default), "icon" (the first svg) or the data-slot of a part. */
+  target?: string;
   property: string;
 };
 

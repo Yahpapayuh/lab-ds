@@ -55,7 +55,12 @@ function useTokenChecks(
         if (spec) {
           const host = lab.querySelector<HTMLElement>(`[data-case="${CSS.escape(path)}"]`);
           const root = host?.firstElementChild as HTMLElement | null;
-          const target = spec.target === "icon" ? root?.querySelector("svg") : root;
+          const target =
+            !spec.target || spec.target === "root"
+              ? root
+              : spec.target === "icon"
+                ? root?.querySelector("svg")
+                : root?.querySelector(`[data-slot="${spec.target}"]`);
           const actual = target ? getComputedStyle(target).getPropertyValue(spec.property) : "(not rendered)";
           const expected = probe(probeEl, spec.property, css);
           check = { expected, actual, ok: actual === expected };
@@ -84,7 +89,8 @@ function useTokenChecks(
       aria-hidden
       inert
       className="text-foreground"
-      style={{ position: "absolute", left: -10000, top: 0 }}
+      // A definite width, so percentage sizes (max-w-1/2) resolve as in a page.
+      style={{ position: "absolute", left: -10000, top: 0, width: 1000 }}
     >
       {all
         .filter(([, t]) => t.$extensions.ds.verify)
@@ -309,7 +315,7 @@ export function TokenContract({
         </Section>
       ))}
 
-      <Section title="Shared tokens" hint="Apply to every variant and size.">
+      <Section title="Shared tokens" hint="Apply to every variant and size, including part tokens.">
         <Table head={["token", "type", "$value", "css", "utility", "resolved (L / D)", "check"]}>
           {shared.map(([path, token]) => (
             <tr key={path} title={token.$description}>
