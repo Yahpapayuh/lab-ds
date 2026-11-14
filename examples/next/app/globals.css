@@ -1,0 +1,3 @@
+/* Same setup a consumer of the published package uses. */
+@import "tailwindcss";
+@import "@yuhpapayuh/lab-ds/theme.css";

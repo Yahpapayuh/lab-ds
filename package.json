@@ -1,0 +1,22 @@
+{
+  "name": "lab-ds-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "pnpm --filter @yuhpapayuh/lab-ds dev",
+    "build": "pnpm --filter @yuhpapayuh/lab-ds build",
+    "build-storybook": "pnpm --filter @yuhpapayuh/lab-ds build-storybook",
+    "typecheck": "pnpm --filter @yuhpapayuh/lab-ds typecheck",
+    "lint": "pnpm --filter @yuhpapayuh/lab-ds lint",
+    "test": "pnpm --filter @yuhpapayuh/lab-ds test",
+    "pack:dry": "pnpm -C packages/ui pack --dry-run",
+    "example:dev": "pnpm --filter ./examples/next dev",
+    "example:build": "pnpm --filter ./examples/next build",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3"
+  }
+}
