@@ -1,6 +1,6 @@
 {
   "name": "@yuhpapayuh/lab-ds",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React + TypeScript design system built on shadcn/ui, Radix and Tailwind CSS v4.",
   "license": "MIT",
   "type": "module",
