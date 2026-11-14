@@ -1,5 +1,7 @@
-import { execSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { defineConfig } from "tsup";
+
+import { bundleThemeCss } from "./scripts/bundle-theme-css";
 
 export default defineConfig({
   entry: ["src/index.ts"],
@@ -13,6 +15,7 @@ export default defineConfig({
   // the entry works when imported from Next.js Server Components.
   banner: { js: '"use client";' },
   onSuccess: async () => {
-    execSync("cp src/styles/theme.css dist/theme.css");
+    // Component CSS is not imported from TSX; it ships inside theme.css.
+    writeFileSync("dist/theme.css", bundleThemeCss("src/styles/theme.css"));
   },
 });

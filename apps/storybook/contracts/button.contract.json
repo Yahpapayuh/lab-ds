@@ -178,7 +178,8 @@
     "code": {
       "importPath": "@yuhpapayuh/lab-ds",
       "export": "Button",
-      "source": "packages/ui/src/components/ui/button.tsx",
+      "source": "packages/ui/src/components/Button/Button.tsx",
+      "styles": "packages/ui/src/components/Button/Button.css",
       "dataSlot": "button"
     }
   }

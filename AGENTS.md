@@ -26,7 +26,7 @@ pnpm pack:dry         # list the files the package would publish
 pnpm changeset        # record a release note for any user-facing change
 
 # single file / single test (vitest runs inside packages/ui)
-pnpm -C packages/ui vitest run src/components/ui/button.test.tsx
+pnpm -C packages/ui vitest run src/components/Button/Button.test.tsx
 pnpm -C packages/ui vitest run -t "renders disabled"
 
 # Next.js example app (consumes the built dist/, so build first)
@@ -39,10 +39,11 @@ pnpm only runs dependency install scripts listed under `allowBuilds` in `pnpm-wo
 
 ## Architecture
 
-- `src/components/ui/<name>.tsx`: one component family per file, adapted from shadcn. Colocate `<name>.test.tsx` (tsup only bundles what `src/index.ts` imports, so tests never reach `dist/`). Stories live in `apps/storybook`, not here.
+- `src/components/<Name>/`: one folder per component family, adapted from shadcn. `<Name>.tsx` holds markup and behaviour only, `<Name>.css` holds all its styles, `index.ts` re-exports the public names, and `<Name>.test.tsx` is colocated (tsup only bundles what `src/index.ts` imports, so tests never reach `dist/`). Stories live in `apps/storybook`, not here.
+- **Styling lives in CSS, not TSX.** Each `<Name>.css` defines semantic classes inside `@layer components` with `@apply`: a block `.lab-<name>`, parts `.lab-<name>__<part>`, and modifiers `.lab-<name>--<variant>` / `.lab-<name>--size-<size>`. The TSX `cva` only maps props to those class names, and the root gets `cn(xxxVariants({ … }), className)`. Keep modifier selectors to a single class: the base rule's state styles (`:focus-visible`, `[aria-invalid]`) must out-specify a variant's resting colours, and modifiers win over the base by source order. Consumer `className` overrides work because Tailwind's `utilities` layer beats `components`, not through tailwind-merge. `group/<name>` markers can't be `@apply`'d, so they stay in the `cva` base string. Never import the CSS from TSX.
 - `src/lib/utils.ts`: `cn()` (clsx + tailwind-merge). Every component merges the consumer's `className` through it.
 - `src/index.ts`: **the public API.** Anything not exported here is private. Removing or renaming an export, a prop, or a variant value is a breaking change (major changeset).
-- `src/styles/theme.css`: design tokens as CSS variables (`:root` and `.dark`, OKLCH, shadcn names like `--primary`, `--muted-foreground`) mapped to Tailwind with `@theme inline`, plus the `dark` custom variant. Published as `@yuhpapayuh/lab-ds/theme.css`. Storybook loads it through `apps/storybook/.storybook/preview.css`.
+- `src/styles/theme.css`: design tokens as CSS variables (`:root` and `.dark`, OKLCH, shadcn names like `--primary`, `--muted-foreground`) mapped to Tailwind with `@theme inline`, plus the `dark` custom variant, then one `@import` per component stylesheet at the end (add a line for each new component). Published as `@yuhpapayuh/lab-ds/theme.css`, with those imports inlined by `scripts/bundle-theme-css.ts`. `theme.test.ts` compiles it with Tailwind, so a bad `@apply` or a variant with no CSS rule fails the tests (add new classes to its list). Storybook loads it through `apps/storybook/.storybook/preview.css`.
 
 ### Adapting shadcn components
 
@@ -50,15 +51,15 @@ shadcn source is written for apps, so these changes are needed before it can shi
 
 - Replace `@/…` path aliases with relative imports (`../../lib/utils`).
 - Import Radix from the single `radix-ui` package (`import { Slot } from "radix-ui"`), not `@radix-ui/react-*`.
-- Keep variants in `cva` and export the component, its `xxxVariants` function and its props type, then add all three to `src/index.ts`.
-- Style only with token-based utilities (`bg-primary`, `text-muted-foreground`). Never use raw colors, so consumers' themes keep working. A new token must be added to `:root`, `.dark` and `@theme inline` in `theme.css`.
+- Move every Tailwind class from the TSX into `<Name>.css` as described above. Keep variants in `cva` (mapping to semantic class names) and export the component, its `xxxVariants` function and its props type, then add all three to `src/index.ts`.
+- Style only with token-based utilities (`bg-primary`, `text-muted-foreground`) in the `@apply` rules. Never use raw colors, so consumers' themes keep working. A new token must be added to `:root`, `.dark` and `@theme inline` in `theme.css`.
 - Keep the `data-slot` attributes that shadcn emits. Consumers target them.
 
 ### Packaging rules (easy to break)
 
 - `react`, `react-dom` and `tailwindcss` are **peerDependencies** and external in `tsup.config.ts`. Radix, cva, clsx, tailwind-merge and next-themes are regular dependencies of `packages/ui`.
 - The whole bundle starts with `"use client"`, added by the tsup `banner`. Don't put `"use client"` in source files (tsup strips it) and don't enable tsup's `treeshake` option: its rollup pass drops the banner and Next.js App Router consumers break. Check `head -1 dist/index.js` after build changes.
-- **Consumer Tailwind setup is two imports:** `@import "tailwindcss";` and `@import "@yuhpapayuh/lab-ds/theme.css";`. `theme.css` has `@source "./*.js"`, resolved relative to `dist/theme.css`, so Tailwind scans our compiled JS without consumer config. Because Tailwind finds classes by scanning text, keep class names as complete static strings (no `` `bg-${color}` ``).
+- **Consumer Tailwind setup is two imports:** `@import "tailwindcss";` and `@import "@yuhpapayuh/lab-ds/theme.css";`. `dist/theme.css` carries every component's `@apply` rules, which the consumer's Tailwind compiles against their tokens, so it needs no `@source` scanning of our JS. Don't move styles back into TSX class strings: nothing scans the package for them any more.
 - In `package.json` `exports`, list `types` first in each condition. CSS is listed in `sideEffects` so bundlers don't drop it.
 
 ## Storybook (`apps/storybook`)

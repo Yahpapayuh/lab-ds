@@ -8,20 +8,19 @@ const productCardVariantOptions = ["default"] as const;
 
 type ProductCardVariant = (typeof productCardVariantOptions)[number];
 
-// `group/product-card` lets children use `group-*/product-card` variants.
-const productCardVariants = cva(
-  "group/product-card flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-transparent transition-all outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
-  {
-    variants: {
-      variant: {
-        default: "border-border bg-card text-card-foreground [a]:hover:bg-muted/50",
-      } satisfies Record<ProductCardVariant, string>,
-    },
-    defaultVariants: {
-      variant: "default",
-    },
+// Maps props to the semantic classes styled in ProductCard.css.
+// `group/product-card` is a marker (no styles) that lets children use
+// `group-*/product-card` variants.
+const productCardVariants = cva("group/product-card lab-product-card", {
+  variants: {
+    variant: {
+      default: "lab-product-card--default",
+    } satisfies Record<ProductCardVariant, string>,
   },
-);
+  defaultVariants: {
+    variant: "default",
+  },
+});
 
 type ProductCardProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Image URL. */
@@ -81,7 +80,7 @@ function ProductCard({
     <Comp
       data-slot="product-card"
       data-variant={variant}
-      className={cn(productCardVariants({ variant, className }))}
+      className={cn(productCardVariants({ variant }), className)}
       {...props}
     >
       {asChild ? <Slot.Slottable>{children}</Slot.Slottable> : null}
@@ -92,7 +91,7 @@ function ProductCard({
           aria-label={imageAlt ?? productName}
           data-slot="product-card-image"
           data-state="error"
-          className="aspect-square w-full bg-muted"
+          className="lab-product-card__image"
         />
       ) : (
         /* Plain <img>: any URL works without framework image config. */
@@ -103,15 +102,15 @@ function ProductCard({
           decoding="async"
           onError={() => setFailedImage(image)}
           data-slot="product-card-image"
-          className="aspect-square w-full bg-muted object-cover"
+          className="lab-product-card__image"
         />
       )}
-      <div data-slot="product-card-body" className="flex flex-1 flex-col gap-1 p-4">
+      <div data-slot="product-card-body" className="lab-product-card__body">
         {brandName ? (
           <span
             data-slot="product-card-brand"
             title={brandName}
-            className="truncate text-xs font-medium tracking-wide text-muted-foreground uppercase"
+            className="lab-product-card__brand"
           >
             {brandName}
           </span>
@@ -119,15 +118,14 @@ function ProductCard({
         <span
           data-slot="product-card-name"
           title={productName}
-          className="line-clamp-2 font-heading text-sm leading-normal font-semibold"
+          className="lab-product-card__name"
         >
           {productName}
         </span>
         {formattedPrice ? (
-          // mt-auto pins the price to the bottom so prices line up across a row.
           <span
             data-slot="product-card-price"
-            className="mt-auto pt-1 text-base font-semibold tabular-nums"
+            className="lab-product-card__price"
           >
             {formattedPrice}
           </span>

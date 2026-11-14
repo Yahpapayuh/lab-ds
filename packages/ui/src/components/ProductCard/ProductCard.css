@@ -1,0 +1,38 @@
+/*
+ * ProductCard styles. See Button.css for how the layer and specificity rules
+ * let a consumer's className override these.
+ */
+@layer components {
+  .lab-product-card {
+    @apply flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-transparent transition-all outline-none;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+  }
+
+  /* Also styles the empty tile shown when the image fails to load. */
+  .lab-product-card__image {
+    @apply aspect-square w-full bg-muted object-cover;
+  }
+
+  .lab-product-card__body {
+    @apply flex flex-1 flex-col gap-1 p-4;
+  }
+
+  .lab-product-card__brand {
+    @apply truncate text-xs font-medium tracking-wide text-muted-foreground uppercase;
+  }
+
+  .lab-product-card__name {
+    @apply line-clamp-2 font-heading text-sm leading-normal font-semibold;
+  }
+
+  /* mt-auto pins the price to the bottom so prices line up across a row. */
+  .lab-product-card__price {
+    @apply mt-auto pt-1 text-base font-semibold tabular-nums;
+  }
+
+  /* Variants */
+
+  .lab-product-card--default {
+    @apply border-border bg-card text-card-foreground [a]:hover:bg-muted/50;
+  }
+}

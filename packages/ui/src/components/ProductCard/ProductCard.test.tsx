@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { ProductCard } from "./product-card";
+import { ProductCard } from "./ProductCard";
 
 const product = {
   image: "https://example.com/shoe.jpg",
@@ -31,7 +31,7 @@ describe("ProductCard", () => {
     const { container } = render(<ProductCard {...product} className="max-w-xs" />);
     const root = container.firstElementChild;
     expect(root).toHaveAttribute("data-slot", "product-card");
-    expect(root).toHaveClass("max-w-xs", "bg-card");
+    expect(root).toHaveClass("lab-product-card", "lab-product-card--default", "max-w-xs");
   });
 
   it("renders as the child element with its content inside when asChild is set", () => {

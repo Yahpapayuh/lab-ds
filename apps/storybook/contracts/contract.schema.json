@@ -165,6 +165,7 @@
             "importPath": { "type": "string" },
             "export": { "type": "string" },
             "source": { "type": "string" },
+            "styles": { "type": "string" },
             "dataSlot": { "type": "string" }
           }
         }

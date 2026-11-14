@@ -9,11 +9,11 @@
  * The app defines the font variables --font-sans and --font-heading
  * (for example with next/font).
  *
- * Shipped as dist/theme.css. The @source below is resolved relative to this
- * file, so Tailwind scans the package's compiled JS for class names without
- * any extra consumer config.
+ * Shipped as dist/theme.css, with each component stylesheet imported at the
+ * end of this file inlined by the build (scripts/bundle-theme-css.ts). The
+ * consumer's Tailwind compiles the `@apply` rules in them, so components need
+ * no class-name scanning of the package's JS.
  */
-@source "./*.js";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -140,3 +140,12 @@
     @apply font-sans;
   }
 }
+
+/*
+ * Component styles, in `@layer components` so consumer utilities override
+ * them. Tailwind inlines these imports in place; keep them after the
+ * `@custom-variant` and `@theme` blocks above. Add one line per component.
+ */
+@import "../components/Badge/Badge.css";
+@import "../components/Button/Button.css";
+@import "../components/ProductCard/ProductCard.css";

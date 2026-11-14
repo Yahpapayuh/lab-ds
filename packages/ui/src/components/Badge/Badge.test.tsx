@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 
-import { Badge } from "./badge";
+import { Badge } from "./Badge";
 
 describe("Badge", () => {
   it("renders a span with the default variant", () => {
@@ -9,19 +9,18 @@ describe("Badge", () => {
     expect(badge.tagName).toBe("SPAN");
     expect(badge).toHaveAttribute("data-slot", "badge");
     expect(badge).toHaveAttribute("data-variant", "default");
-    expect(badge).toHaveClass("bg-primary");
+    expect(badge).toHaveClass("lab-badge", "lab-badge--default");
   });
 
   it("applies the requested variant", () => {
     render(<Badge variant="outline">Draft</Badge>);
-    expect(screen.getByText("Draft").closest("[data-slot=badge]")).toHaveClass("border-border");
+    expect(screen.getByText("Draft").closest("[data-slot=badge]")).toHaveClass("lab-badge--outline");
   });
 
-  it("merges consumer className over variant classes", () => {
+  it("appends consumer className after the component classes", () => {
     render(<Badge className="bg-red-500">New</Badge>);
-    const badge = screen.getByText("New").closest("[data-slot=badge]");
-    expect(badge).toHaveClass("bg-red-500");
-    expect(badge).not.toHaveClass("bg-primary");
+    const badge = screen.getByText("New").closest("[data-slot=badge]")!;
+    expect(badge.className).toMatch(/lab-badge--default.* bg-red-500$/);
   });
 
   it("renders the child element when asChild is set", () => {
@@ -37,6 +36,7 @@ describe("Badge", () => {
     render(<Badge>Invitation expired 12 days ago</Badge>);
     const label = screen.getByText("Invitation expired 12 days ago");
     expect(label).toHaveAttribute("data-slot", "badge-label");
+    expect(label).toHaveClass("lab-badge__label");
     expect(label.parentElement).toHaveAttribute("title", "Invitation expired 12 days ago");
   });
 

@@ -1,8 +1,7 @@
 @import "tailwindcss";
 @import "../../../packages/ui/src/styles/theme.css";
 
-/* theme.css's own @source targets dist/*.js; in dev we scan the source. */
-@source "../../../packages/ui/src";
+/* Component styles come in through theme.css; scan only the app's own files. */
 @source "../stories";
 @source "../contracts";
 
