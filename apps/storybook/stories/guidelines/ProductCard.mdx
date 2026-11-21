@@ -1,0 +1,8 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import * as ProductCardStories from "../ProductCard.stories";
+// Single source of truth: the usage guide that lives next to the component.
+import guide from "../../../../packages/ui/src/components/ProductCard/product-card.md?raw";
+
+<Meta of={ProductCardStories} name="Guidelines" />
+
+<Markdown>{guide}</Markdown>

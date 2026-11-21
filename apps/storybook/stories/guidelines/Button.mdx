@@ -1,0 +1,8 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "../Button.stories";
+// Single source of truth: the usage guide that lives next to the component.
+import guide from "../../../../packages/ui/src/components/Button/button.md?raw";
+
+<Meta of={ButtonStories} name="Guidelines" />
+
+<Markdown>{guide}</Markdown>

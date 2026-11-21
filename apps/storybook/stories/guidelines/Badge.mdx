@@ -1,0 +1,8 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "../Badge.stories";
+// Single source of truth: the usage guide that lives next to the component.
+import guide from "../../../../packages/ui/src/components/Badge/badge.md?raw";
+
+<Meta of={BadgeStories} name="Guidelines" />
+
+<Markdown>{guide}</Markdown>

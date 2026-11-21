@@ -71,6 +71,7 @@ A private workspace app (`@lab-ds/storybook`) and the place to develop and docum
 - `.storybook/preview.css` is the consumer setup plus `@source` lines for the library source and the stories, and defines `--font-sans` (consumer apps normally supply it). Theme toolbar toggles the `.dark` class.
 - Cover every prop with a control (Playground story) and every state: each variant and size, `disabled`, `aria-invalid`, `aria-expanded`, `asChild`. Use `play` functions from `storybook/test` for behaviour (clicks, focus, `asChild` output).
 - Addons: docs (autodocs on by default) and a11y (violations show in the panel, `test: "todo"`).
+- **Guidelines pages** (`stories/guidelines/<Name>.mdx`) render the component's `<name>.md` (imported with `?raw`) as a **Guidelines** page under **Components/<Name>**. The `.md` stays the single source: edit it, never the page. Copy `Button.mdx` for each new component.
 
 ### Contracts (`apps/storybook/contracts`)
 
