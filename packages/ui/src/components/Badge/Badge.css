@@ -43,6 +43,7 @@
     @apply border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground;
   }
 
+  /* Deprecated: removed in the next major version. */
   .lab-badge--ghost {
     @apply hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50;
   }

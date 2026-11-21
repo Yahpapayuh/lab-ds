@@ -53,6 +53,26 @@ describe("Badge", () => {
     warn.mockRestore();
   });
 
+  it("warns once that the ghost variant is deprecated", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(
+      <>
+        <Badge variant="ghost">One</Badge>
+        <Badge variant="ghost">Two</Badge>
+      </>,
+    );
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]![0]).toMatch(/variant="ghost" is deprecated/);
+    warn.mockRestore();
+  });
+
+  it("does not warn for supported variants", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(<Badge variant="secondary">Draft</Badge>);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
   it("renders no label for an empty string, so empty:hidden applies", () => {
     const { container } = render(<Badge>{""}</Badge>);
     expect(container.querySelector("[data-slot=badge]")).toBeEmptyDOMElement();

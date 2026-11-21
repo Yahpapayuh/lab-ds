@@ -48,7 +48,7 @@ All colours come from the theme, so the card follows light and dark mode and any
 | Product name font | `--font-heading` (supplied by the consuming app) |
 | Focus border and ring | `--ring` (ring at 30%) |
 
-Spacing and type sizes are fixed rather than tokenised: 16px inner padding, small uppercase brand, small semibold name, base-size semibold price. TODO: confirm whether these should become design tokens.
+Spacing and type sizes come from Tailwind's scale, not ProductCard-specific tokens: `--spacing` for the 16px inner padding (4 × `--spacing`) and gaps, and `--text-xs` for the uppercase brand, `--text-sm` for the semibold name and `--text-base` for the semibold price. Change those in your `@theme` to rescale every component together, or pass a `className` to adjust one card.
 
 ## Example
 

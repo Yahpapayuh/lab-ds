@@ -26,7 +26,7 @@ The usage rules live in one place: `usage` in [`apps/storybook/contracts/badge.c
 | `secondary` | Soft neutral fill | Pending status ("Invited") and counts |
 | `outline` | Border only, no fill | Tags ("design", "frontend") |
 | `destructive` | Light red tint with red text | Negative status ("Expired") |
-| `ghost` | No fill or border until hover | TODO: no example of when to use it |
+| `ghost` | No fill or border until hover | **Deprecated**, removed in the next major version. With no fill or border it reads as plain text, and its hover suggests it can be clicked. Use `secondary` for low-emphasis labels and counts, or plain text. |
 | `link` | Brand-coloured text, underline on hover | **Deprecated**, removed in the next major version. Badges shouldn't look interactive: use `Button variant="link"` or a plain link. |
 
 ### States
@@ -52,7 +52,7 @@ Shared tokens:
 - **Corner radius:** `--radius` × 1.8 (fully rounded at badge height).
 - **Focus:** `--ring` for the border and the ring at 50%. `destructive` uses `--destructive` for the ring instead.
 
-Size is fixed rather than tokenised: 20px tall, extra-small medium-weight text, 12px icons. TODO: confirm whether these should become design tokens.
+Size comes from Tailwind's scale, not Badge-specific tokens: `--text-xs` for the label, and `--spacing` for the 20px height (5 × `--spacing`), padding and 12px icons. Change those in your `@theme` to rescale every component together, or pass a `className` to resize one badge.
 
 ## Example
 

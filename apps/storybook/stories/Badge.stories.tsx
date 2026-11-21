@@ -23,7 +23,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Outline: Story = { args: { variant: "outline" } };
-export const Ghost: Story = { args: { variant: "ghost" } };
+/** Deprecated: removed in the next major version. Use `secondary` or plain text. */
+export const Ghost: Story = { name: "Ghost (deprecated)", args: { variant: "ghost" } };
 export const Destructive: Story = { args: { variant: "destructive" } };
 /** Deprecated: removed in the next major version. Use `Button variant="link"` or a plain link. */
 export const Link: Story = { name: "Link (deprecated)", args: { variant: "link" } };

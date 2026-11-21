@@ -37,9 +37,10 @@ type BadgeProps = React.ComponentProps<"span"> & {
   /**
    * Visual style.
    *
-   * `link` is deprecated and will be removed in the next major version:
-   * badges should not look interactive. Use `Button variant="link"` or a
-   * plain link instead.
+   * `ghost` and `link` are deprecated and will be removed in the next major
+   * version: badges should not look interactive, and a ghost badge reads as
+   * plain text. Use `secondary` for low-emphasis labels and counts, and
+   * `Button variant="link"` or a plain link for links.
    */
   variant?: BadgeVariant;
   /** Render the single child element (e.g. an `<a>`) instead of a `<span>`. */
@@ -54,7 +55,7 @@ function Badge({
   title,
   ...props
 }: BadgeProps) {
-  if (variant === "link") warnLinkDeprecated();
+  if (variant in deprecatedVariants) warnDeprecated(variant as DeprecatedVariant);
   const Comp = asChild ? Slot.Root : "span";
   const text = typeof children === "string" || typeof children === "number" ? String(children) : null;
 
@@ -77,16 +78,23 @@ function Badge({
 // doesn't depend on @types/node.
 declare const process: { env: { NODE_ENV?: string } } | undefined;
 
-let warnedLink = false;
+const deprecatedVariants = {
+  ghost: 'Use variant="secondary" for low-emphasis labels and counts, or plain text.',
+  link: 'Use Button variant="link" or a plain link instead.',
+} satisfies Partial<Record<BadgeVariant, string>>;
 
-/** Warns once per page, outside production builds. */
-function warnLinkDeprecated() {
-  if (warnedLink) return;
+type DeprecatedVariant = keyof typeof deprecatedVariants;
+
+const warned = new Set<DeprecatedVariant>();
+
+/** Warns once per variant per page, outside production builds. */
+function warnDeprecated(variant: DeprecatedVariant) {
+  if (warned.has(variant)) return;
   if (typeof process !== "undefined" && process.env.NODE_ENV === "production") return;
-  warnedLink = true;
+  warned.add(variant);
   console.warn(
-    '[lab-ds] Badge variant="link" is deprecated and will be removed in the next major version. ' +
-      'Use Button variant="link" or a plain link instead.',
+    `[lab-ds] Badge variant="${variant}" is deprecated and will be removed in the next major version. ` +
+      deprecatedVariants[variant],
   );
 }
 

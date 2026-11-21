@@ -77,7 +77,7 @@ Shared tokens:
 - **Focus:** `--ring` for the border and the ring at 30%. `destructive` uses `--destructive` instead.
 - **Invalid:** `--destructive` for the border and ring.
 
-Type size and spacing are fixed rather than tokenised: small medium-weight text (extra-small at `xs`), 16px icons (12px at `xs` and `icon-xs`). TODO: confirm whether these should become design tokens.
+Type size and spacing come from Tailwind's scale, not Button-specific tokens: `--text-sm` for the label (`--text-xs` at `xs`), and `--spacing` for heights, padding and icons (16px icons are 4 × `--spacing`, 12px at `xs` and `icon-xs`). Change those in your `@theme` to rescale every component together, or pass a `className` to resize one button.
 
 ## Example
 

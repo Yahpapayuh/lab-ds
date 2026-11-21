@@ -160,6 +160,13 @@
         }
       },
       {
+        "id": "no-ghost",
+        "rule": "**The `ghost` variant.** It is deprecated: with no fill or border it reads as plain text, and its hover suggests it can be clicked. Use `secondary` for low-emphasis labels and counts, or plain text.",
+        "props": {
+          "variant": "ghost"
+        }
+      },
+      {
         "id": "not-an-action",
         "rule": "**To trigger an action.** Use `Button`. A badge has no click behaviour of its own."
       },
