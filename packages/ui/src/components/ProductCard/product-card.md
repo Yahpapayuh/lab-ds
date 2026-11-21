@@ -10,8 +10,6 @@ A product tile showing a square image, brand, product name and price, for browsi
 The usage rules live in one place: `usage` in [`apps/storybook/contracts/product-card.contract.json`](../../../../../apps/storybook/contracts/product-card.contract.json), where the Contract page checks them against the props. The Guidelines page in Storybook shows them here. Read them there; this guide doesn't repeat them.
 <!-- /usage -->
 
-TODO: guidance on very narrow layouts. The stories use grid cells at least 11rem wide; no minimum width is documented.
-
 ## Props and variants
 
 | Prop | Values | Default | Notes |

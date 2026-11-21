@@ -31,8 +31,8 @@ Any standard button setting (type, click handler, accessible label) also works.
 | `secondary` | Soft neutral fill | A lower-priority action that can stand alone (sidebar action in the stories). |
 | `outline` | Border on the page background | The alternative in a pair, usually "Cancel" (dialog in the stories). |
 | `ghost` | No fill or border until hover | Less important toolbar actions ("Share", "Export"). |
-| `destructive` | Light red tint with red text | Rare, serious, hard-to-undo actions such as delete, usually as the final confirm step. TODO: no story shows it in context. |
-| `link` | Brand-coloured text, underline on hover | Low-emphasis in-page actions. TODO: no story shows it in context. |
+| `destructive` | Light red tint with red text | Rare, serious, hard-to-undo actions such as delete, usually as the final confirm step (`DestructiveConfirm` story). |
+| `link` | Brand-coloured text, underline on hover | Low-emphasis in-page actions, such as "Undo" in a line of text (`LinkInText` story). |
 
 ### Sizes
 

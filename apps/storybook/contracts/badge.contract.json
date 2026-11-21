@@ -153,6 +153,13 @@
     ],
     "dont": [
       {
+        "id": "one-row-of-badges",
+        "rule": "**More badges than fit on one line.** Show the ones that fit, then a `secondary` badge with the rest as a count (\"+3\"), and list them all on the detail view. No fixed number works for every layout, so let the available width decide.",
+        "props": {
+          "variant": "secondary"
+        }
+      },
+      {
         "id": "not-an-action",
         "rule": "**To trigger an action.** Use `Button`. A badge has no click behaviour of its own."
       },

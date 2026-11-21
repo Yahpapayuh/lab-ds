@@ -10,8 +10,6 @@ A small, non-interactive label that shows a status, count or tag next to other c
 The usage rules live in one place: `usage` in [`apps/storybook/contracts/badge.contract.json`](../../../../../apps/storybook/contracts/badge.contract.json), where the Contract page checks them against the props. The Guidelines page in Storybook shows them here. Read them there; this guide doesn't repeat them.
 <!-- /usage -->
 
-TODO: no agreed limit on how many badges fit in one row. No source gives a number.
-
 ## Props and variants
 
 | Prop | Values | Default | Notes |

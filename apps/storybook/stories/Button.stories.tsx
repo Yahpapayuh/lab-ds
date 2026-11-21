@@ -239,6 +239,61 @@ export const Clickable: Story = {
 };
 
 /**
+ * `destructive` in context: the final confirm step of a delete, paired with
+ * an `outline` Cancel. The label names the consequence, not just "Delete".
+ */
+export const DestructiveConfirm: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <div
+      role="alertdialog"
+      aria-labelledby="delete-title"
+      aria-describedby="delete-desc"
+      className="flex max-w-sm flex-col gap-4 rounded-2xl border border-border bg-background p-5 text-foreground"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id="delete-title" className="text-base font-semibold">
+          Delete “Website redesign”?
+        </h2>
+        <p id="delete-desc" className="text-sm text-muted-foreground">
+          This deletes the project and its 24 files for everyone. You can’t undo this.
+        </p>
+      </div>
+      <div className="flex justify-end gap-2">
+        <Button variant="outline">Cancel</Button>
+        <Button variant="destructive">Delete project</Button>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: "Delete project" })).toHaveAttribute("data-variant", "destructive");
+    await expect(canvas.getByRole("button", { name: "Cancel" })).toHaveAttribute("data-variant", "outline");
+  },
+};
+
+/**
+ * `link` in context: a low-emphasis action inside a line of text that stays
+ * on the page (here, undoing an archive). For going somewhere, use a real link.
+ */
+export const LinkInText: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <p role="status" className="flex flex-wrap items-center gap-x-1 text-sm text-foreground">
+      3 conversations archived.
+      <Button variant="link" size="sm" className="px-0">
+        Undo
+      </Button>
+    </p>
+  ),
+  play: async ({ canvasElement }) => {
+    const undo = within(canvasElement).getByRole("button", { name: "Undo" });
+    await expect(undo.tagName).toBe("BUTTON");
+    await expect(undo).toHaveAttribute("data-variant", "link");
+  },
+};
+
+/**
  * `loading` shows a spinner over the label, keeps the width, stays focusable
  * and ignores clicks. Screen readers still hear the label, with aria-busy.
  */

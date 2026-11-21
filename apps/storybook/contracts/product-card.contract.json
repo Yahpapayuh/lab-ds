@@ -228,6 +228,10 @@
         }
       },
       {
+        "id": "min-cell-width",
+        "rule": "**Grid cells at least 11rem (176px) wide,** for example `grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]`. Below that, the name wraps after a word or two and long prices crowd the cell."
+      },
+      {
         "id": "any-currency",
         "rule": "**Prices in any currency or locale:** the price is formatted for you from a number, a currency code and a locale."
       },
@@ -264,7 +268,7 @@
       },
       {
         "id": "long-names-mobile",
-        "rule": "**Long product names on small screens.** Names stop at two lines; mobile listings often need three or four. TODO: confirm whether two lines is enough."
+        "rule": "**Showing a long product name in full.** Names stop at two lines, which is enough to tell products apart in a listing; the full name stays in the tooltip and is read in full by screen readers. Put the complete name on the product page."
       },
       {
         "id": "not-a-product",
