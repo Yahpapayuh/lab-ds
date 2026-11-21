@@ -34,7 +34,13 @@ const badgeVariants = cva("group/badge lab-badge", {
 });
 
 type BadgeProps = React.ComponentProps<"span"> & {
-  /** Visual style. */
+  /**
+   * Visual style.
+   *
+   * `link` is deprecated and will be removed in the next major version:
+   * badges should not look interactive. Use `Button variant="link"` or a
+   * plain link instead.
+   */
   variant?: BadgeVariant;
   /** Render the single child element (e.g. an `<a>`) instead of a `<span>`. */
   asChild?: boolean;
@@ -48,6 +54,7 @@ function Badge({
   title,
   ...props
 }: BadgeProps) {
+  if (variant === "link") warnLinkDeprecated();
   const Comp = asChild ? Slot.Root : "span";
   const text = typeof children === "string" || typeof children === "number" ? String(children) : null;
 
@@ -62,6 +69,24 @@ function Badge({
     >
       {asChild ? children : wrapText(children)}
     </Comp>
+  );
+}
+
+// Consumers' bundlers replace `process.env.NODE_ENV` with a literal, so the
+// warning is dropped from production builds. Typed here because the library
+// doesn't depend on @types/node.
+declare const process: { env: { NODE_ENV?: string } } | undefined;
+
+let warnedLink = false;
+
+/** Warns once per page, outside production builds. */
+function warnLinkDeprecated() {
+  if (warnedLink) return;
+  if (typeof process !== "undefined" && process.env.NODE_ENV === "production") return;
+  warnedLink = true;
+  console.warn(
+    '[lab-ds] Badge variant="link" is deprecated and will be removed in the next major version. ' +
+      'Use Button variant="link" or a plain link instead.',
   );
 }
 

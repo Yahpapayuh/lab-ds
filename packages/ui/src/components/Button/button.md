@@ -4,30 +4,11 @@
 
 Triggers an action or event, such as saving, confirming, cancelling or opening a menu.
 
-## When to use
+<!-- usage -->
+## When to use / When not to use
 
-- **Actions on a page, dialog, form or toolbar.** Use one `default` (primary) button per view or region for the main action.
-- **Pairs of actions,** as in a dialog: `outline` for the alternative ("Cancel") next to a `default` primary ("Save"). Put the primary on the right in dialogs and step-by-step flows.
-- **A lower-priority action that stands on its own,** such as a secondary action in a sidebar: `secondary`.
-- **Toolbars:** `default` for the main action and `ghost` for the others, in a smaller size.
-- **Icon-only actions,** using a square `icon-*` size. These must have an accessible label, and should show a tooltip with that label so sighted users can learn the icon too.
-- **A link that should look like a button:** render it as the link with `asChild`. Assistive technology announces links and buttons differently, so navigation should always be a real link.
-- **Labels of any length or language.** Text buttons wrap onto more lines instead of overflowing their row. Don't shorten labels to fit.
-
-### Writing labels
-
-- Start with a verb and say what happens: "Save changes", "Delete project". Avoid vague labels like "OK" or "Submit".
-- Use sentence case and keep it short (two or three words where possible).
-
-## When not to use
-
-- **Navigating to another page when a plain text link would do.** If it must look like a button, use `asChild` with a real link rather than a button that changes the page.
-- **Showing a status or tag.** Use `Badge`.
-- **Several `default` buttons competing in one area.** Pick one primary action and use `secondary`, `outline` or `ghost` for the rest.
-- **`link` variant for navigation.** Use `link` only for an in-page action that should look low-emphasis. For going somewhere, use a real link.
-- **Disabling a form's submit button until the form is valid.** Keep it clickable and explain what's wrong with field validation instead. Disabled buttons have low contrast and don't tell users why they can't continue. Don't attach a tooltip to a disabled button: it can't be reached by keyboard.
-- **`destructive` as the default or only highlighted action,** or as an icon-only button. A dangerous action should always have a text label that names the consequence.
-- TODO: there is no loading state. Guidance elsewhere is to show progress inside the button and block repeat clicks while an action runs; decide whether Button should support this.
+The usage rules live in one place: `usage` in [`apps/storybook/contracts/button.contract.json`](../../../../../apps/storybook/contracts/button.contract.json), where the Contract page checks them against the props. The Guidelines page in Storybook shows them here. Read them there; this guide doesn't repeat them.
+<!-- /usage -->
 
 ## Props and variants
 
@@ -36,6 +17,7 @@ Triggers an action or event, such as saving, confirming, cancelling or opening a
 | `variant` | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` | `default` | Visual prominence, see below. |
 | `size` | `xs`, `sm`, `default`, `lg`, `icon-xs`, `icon-sm`, `icon`, `icon-lg` | `default` | Height, padding and icon size. `icon-*` sizes are square and hold a single icon. |
 | `disabled` | `true` / `false` | `false` | Faded and not clickable. Use sparingly, see above. |
+| `loading` | `true` / `false` | `false` | Shows a spinner over the label while an action runs. The button keeps its width, stays focusable and ignores clicks. |
 | `asChild` | `true` / `false` | `false` | Renders the button as the element you pass in, usually a link (`<a href="…">`), keeping the button's look. |
 | `children` | text, optionally with an icon before or after it | `"Button"` in Storybook | The label. |
 
@@ -43,13 +25,13 @@ Any standard button setting (type, click handler, accessible label) also works.
 
 ### Variants
 
-| Variant | Look | When to use |
+| Variant | Look | Typical use |
 | --- | --- | --- |
-| `default` | Solid brand colour | The primary action ("Save", "New"). One per view or region. |
+| `default` | Solid brand colour | The primary action ("Save", "New"). |
 | `secondary` | Soft neutral fill | A lower-priority action that can stand alone (sidebar action in the stories). |
 | `outline` | Border on the page background | The alternative in a pair, usually "Cancel" (dialog in the stories). |
 | `ghost` | No fill or border until hover | Less important toolbar actions ("Share", "Export"). |
-| `destructive` | Light red tint with red text | Rare, serious, hard-to-undo actions such as delete, usually as the final confirm step. Colour alone isn't enough: the label must say what will happen. TODO: no story shows it in context. |
+| `destructive` | Light red tint with red text | Rare, serious, hard-to-undo actions such as delete, usually as the final confirm step. TODO: no story shows it in context. |
 | `link` | Brand-coloured text, underline on hover | Low-emphasis in-page actions. TODO: no story shows it in context. |
 
 ### Sizes
@@ -72,6 +54,7 @@ Every size meets the WCAG AA minimum target of 24×24px. None reach the 44×44px
 - **Pressed:** shifts down by 1px, except buttons that open a menu.
 - **Keyboard focus:** a focus ring. `destructive` uses a red ring.
 - **Disabled:** 50% opacity, not clickable.
+- **Loading:** a spinner in the text colour replaces the label and icons, which stay in place so the width doesn't change. Sets `aria-busy` and `aria-disabled`; clicks, form submits and link navigation are blocked.
 - **Invalid:** a red border and ring.
 - **Expanded** (while the menu it opens is showing): `outline`, `secondary` and `ghost` keep their hover look.
 

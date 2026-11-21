@@ -729,38 +729,6 @@
           }
         }
       }
-    },
-    "invalid": {
-      "border": {
-        "$type": "color",
-        "$value": "{color.destructive}",
-        "$extensions": {
-          "ds": {
-            "css": "var(--destructive)",
-            "utility": "aria-invalid:border-destructive",
-            "verify": {
-              "state": "aria-invalid",
-              "property": "border-top-color"
-            }
-          }
-        }
-      },
-      "ring": {
-        "$type": "color",
-        "$value": "{color.destructive} / 20%",
-        "$description": "Ring colour while focused. The width comes from the focus ring.",
-        "$extensions": {
-          "ds": {
-            "css": "color-mix(in oklab, var(--destructive) 20%, transparent)",
-            "utility": "aria-invalid:ring-destructive/20",
-            "dark": {
-              "$value": "{color.destructive} / 40%",
-              "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
-              "utility": "dark:aria-invalid:ring-destructive/40"
-            }
-          }
-        }
-      }
     }
   }
 }

@@ -47,6 +47,7 @@ describe("theme.css", () => {
       "lab-button",
       ...buttonVariantOptions.map((v) => `lab-button--${v}`),
       ...buttonSizeOptions.map((s) => `lab-button--size-${s}`),
+      "lab-button__spinner",
       "lab-badge",
       "lab-badge__label",
       ...badgeVariantOptions.map((v) => `lab-badge--${v}`),

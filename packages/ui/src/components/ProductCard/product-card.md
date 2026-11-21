@@ -4,26 +4,13 @@
 
 A product tile showing a square image, brand, product name and price, for browsing products in a grid.
 
-## When to use
+<!-- usage -->
+## When to use / When not to use
 
-- **Catalog and listing pages:** products shown side by side in a responsive grid. The card fills its grid cell, and prices are pinned to the bottom so they line up across a row even when names are different lengths.
-- **A card that opens a product page:** render the whole card as a link with `asChild`. Linked cards get a hover style and a keyboard focus ring. Screen readers read everything in the card as the link's name, so keep the content short. TODO: accessibility guidance prefers linking only the product name and making it cover the card; this isn't supported today.
-- **Prices in any currency or locale:** the price is formatted for you from a number, a currency code and a locale.
-- **General retail listings without an "Add to cart" button.** Research shows a per-item cart button is usually unnecessary on listing pages; shoppers open the product first.
+The usage rules live in one place: `usage` in [`apps/storybook/contracts/product-card.contract.json`](../../../../../apps/storybook/contracts/product-card.contract.json), where the Contract page checks them against the props. The Guidelines page in Storybook shows them here. Read them there; this guide doesn't repeat them.
+<!-- /usage -->
 
-### Images
-
-- Every product should have an image. Items without one get overlooked.
-- The image's description defaults to the product name. When the card is a link and the name is visible, pass an empty `imageAlt` so screen readers don't hear the name twice. Write a real description only when the image adds information the text doesn't, such as the colour shown.
-
-## When not to use
-
-- **Product detail pages.** The card shows only a two-line name and no description, so it can't hold full product information.
-- **Cards that need buttons inside them,** such as "Add to cart" (common in grocery, where shoppers add many items quickly). The card has no slot for actions, and a card rendered as a link can't contain other interactive elements.
-- **Listings that need ratings, colour or size options, a sale price or an "in cart" marker.** The card has no place for them. TODO: research ranks ratings and variations as near-essential on listings; decide whether to add them.
-- **Long product names on small screens.** Names stop at two lines; mobile listings often need three or four. TODO: confirm whether two lines is enough.
-- **Content that isn't a product.** The fields are fixed (image, brand, name, price).
-- TODO: guidance on very narrow layouts. The stories use grid cells at least 11rem wide; no minimum width is documented.
+TODO: guidance on very narrow layouts. The stories use grid cells at least 11rem wide; no minimum width is documented.
 
 ## Props and variants
 

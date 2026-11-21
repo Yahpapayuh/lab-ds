@@ -22,22 +22,20 @@ function Icon(props: ComponentProps<"svg">) {
   );
 }
 
-const stateProps = (state?: string) => (state === "aria-invalid" ? { "aria-invalid": true } : {});
-
 // transition-none: the pages read computed styles right after switching
 // theme or props, and transition-all would report mid-transition values.
 function renderCase(spec: VerifySpec) {
   return (
-    <Badge variant={spec.props?.variant as BadgeVariant} {...stateProps(spec.state)} className="transition-none">
+    <Badge variant={spec.props?.variant as BadgeVariant} className="transition-none">
       {spec.content === "icon-start" ? [<Icon key="icon" data-icon="inline-start" />, "Badge"] : "Badge"}
     </Badge>
   );
 }
 
-function renderPreview(props: Record<string, unknown>, state: PreviewState) {
+function renderPreview(props: Record<string, unknown>, _state: PreviewState) {
   const variant = props.variant as BadgeVariant;
   const children = String(props.children ?? "");
-  const extra = { ...stateProps(state), className: "transition-none" };
+  const extra = { className: "transition-none" };
   return props.asChild ? (
     <Badge variant={variant} asChild {...extra}>
       <a href="#contract">{children}</a>

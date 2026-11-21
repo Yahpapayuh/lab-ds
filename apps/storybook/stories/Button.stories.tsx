@@ -59,6 +59,7 @@ const meta = {
     size: "default",
     asChild: false,
     disabled: false,
+    loading: false,
     onClick: fn(),
   },
   argTypes: {
@@ -74,6 +75,7 @@ const meta = {
     },
     asChild: { control: "boolean", table: { defaultValue: { summary: "false" } } },
     disabled: { control: "boolean" },
+    loading: { control: "boolean", table: { defaultValue: { summary: "false" } } },
     children: { control: "text" },
     "aria-invalid": { control: "boolean" },
     "aria-expanded": { control: "boolean" },
@@ -233,6 +235,21 @@ export const Clickable: Story = {
   play: async ({ args, canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button"));
     await expect(args.onClick).toHaveBeenCalledOnce();
+  },
+};
+
+/**
+ * `loading` shows a spinner over the label, keeps the width, stays focusable
+ * and ignores clicks. Screen readers still hear the label, with aria-busy.
+ */
+export const Loading: Story = {
+  args: { loading: true, children: "Save changes" },
+  play: async ({ args, canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Save changes" });
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).not.toBeDisabled();
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 

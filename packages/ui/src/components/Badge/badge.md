@@ -4,28 +4,13 @@
 
 A small, non-interactive label that shows a status, count or tag next to other content.
 
-## When to use
+<!-- usage -->
+## When to use / When not to use
 
-- **Status** of an item in a list or table row, such as a member who is "Active", "Invited" or "Expired". Use a badge when the status needs to stand out while scanning a list.
-- **Count** next to a heading, such as the number of members in a section. Show the number only, formatted for the user's locale, and make it clear what is being counted (the heading or label beside it).
-- **Tags or categories**, shown as a wrapping row of short labels.
-- **Short labels only:** one or two words, sentence case. For statuses, past tense often reads best ("Refunded", "Expired"). A badge is one line, never wraps, and is at most 10rem wide (or narrower if its container is).
+The usage rules live in one place: `usage` in [`apps/storybook/contracts/badge.contract.json`](../../../../../apps/storybook/contracts/badge.contract.json), where the Contract page checks them against the props. The Guidelines page in Storybook shows them here. Read them there; this guide doesn't repeat them.
+<!-- /usage -->
 
-### Writing and colour
-
-- **Don't rely on colour alone.** The text must carry the meaning; the colour only reinforces it.
-- **Be consistent.** The same status always gets the same variant everywhere in the product.
-- **Use as few different statuses as possible.** Sometimes no badge at all is the clearest "normal" state.
-
-## When not to use
-
-- **To trigger an action.** Use `Button`. A badge has no click behaviour of its own.
-- **As a link.** Badges that look like buttons or links confuse users, and industry guidance advises against making them interactive. TODO: decide whether the `link` variant and link badges should remain.
-- **For long or important text that must be read in full.** Text past the width limit is cut off with an ellipsis. The full text appears in a tooltip on mouse hover, but keyboard and touch users can't open it. Keep status labels under about 20 characters so they never truncate.
-- **For form validation messages.** Show errors next to the field. A badge isn't a form control, so its invalid state has no clear meaning. TODO: decide whether the invalid state should remain.
-- **For plain descriptive information** that doesn't need to stand out. Use body text.
-- **For labels users create or remove themselves.** These are chips, which this library doesn't have yet.
-- TODO: no agreed limit on how many badges fit in one row. No source gives a number.
+TODO: no agreed limit on how many badges fit in one row. No source gives a number.
 
 ## Props and variants
 
@@ -44,13 +29,12 @@ A small, non-interactive label that shows a status, count or tag next to other c
 | `outline` | Border only, no fill | Tags ("design", "frontend") |
 | `destructive` | Light red tint with red text | Negative status ("Expired") |
 | `ghost` | No fill or border until hover | TODO: no example of when to use it |
-| `link` | Brand-coloured text, underline on hover | TODO: no example of when to use it, and interactive badges are discouraged (see above) |
+| `link` | Brand-coloured text, underline on hover | **Deprecated**, removed in the next major version. Badges shouldn't look interactive: use `Button variant="link"` or a plain link. |
 
 ### States
 
 - **Hover:** only badges that are links change on hover, except `ghost` and `link`, which always do.
 - **Keyboard focus:** a focus ring, when the badge is focusable (for example a link).
-- **Invalid:** a red border and ring.
 
 ## Tokens used
 
@@ -69,7 +53,6 @@ Shared tokens:
 
 - **Corner radius:** `--radius` × 1.8 (fully rounded at badge height).
 - **Focus:** `--ring` for the border and the ring at 50%. `destructive` uses `--destructive` for the ring instead.
-- **Invalid:** `--destructive` for the border and ring.
 
 Size is fixed rather than tokenised: 20px tall, extra-small medium-weight text, 12px icons. TODO: confirm whether these should become design tokens.
 

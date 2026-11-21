@@ -4,7 +4,7 @@
   "name": "Button",
   "version": "0.1.0",
   "status": "draft",
-  "description": "Triggers an action or event. Use one default (primary) button per context.",
+  "description": "Triggers an action or event.",
   "tokens": "./button.tokens.json",
   "semantics": {
     "element": "button",
@@ -76,6 +76,16 @@
       }
     },
     {
+      "name": "loading",
+      "description": "Shows a spinner over the label while an action runs. Keeps the width, stays focusable, sets aria-busy and ignores clicks.",
+      "type": "boolean",
+      "default": false,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "loading" }
+      }
+    },
+    {
       "name": "children",
       "description": "Button label, optionally with an icon marked data-icon=\"inline-start\" or \"inline-end\".",
       "type": "text",
@@ -86,7 +96,7 @@
       }
     }
   ],
-  "states": ["hover", "active", "focus-visible", "disabled", "aria-invalid", "aria-expanded"],
+  "states": ["hover", "active", "focus-visible", "disabled", "aria-invalid", "aria-expanded", "loading"],
   "figmaStatePreviews": true,
   "anatomy": {
     "root": {
@@ -138,6 +148,12 @@
         "wrap": "nowrap"
       },
       "parts": {
+        "spinner": {
+          "description": "data-slot=\"button-spinner\". Centred over the hidden label while loading; uses the text colour.",
+          "element": "svg",
+          "animation": "spin",
+          "visibleWhen": { "prop": "loading" }
+        },
         "iconStart": {
           "description": "Leading icon. Mark it data-icon=\"inline-start\" to tighten the start padding.",
           "element": "svg",
@@ -162,6 +178,95 @@
         }
       }
     }
+  },
+  "usage": {
+    "do": [
+      {
+        "id": "one-primary",
+        "rule": "**Actions on a page, dialog, form or toolbar.** Use one `default` (primary) button per view or region for the main action.",
+        "props": { "variant": "default" }
+      },
+      {
+        "id": "action-pairs",
+        "rule": "**Pairs of actions,** as in a dialog: `outline` for the alternative (\"Cancel\") next to a `default` primary (\"Save\"). Put the primary on the right in dialogs and step-by-step flows.",
+        "props": { "variant": ["outline", "default"] }
+      },
+      {
+        "id": "standalone-secondary",
+        "rule": "**A lower-priority action that stands on its own,** such as a secondary action in a sidebar: `secondary`.",
+        "props": { "variant": "secondary" }
+      },
+      {
+        "id": "toolbars",
+        "rule": "**Toolbars:** `default` for the main action and `ghost` for the others, in a smaller size.",
+        "props": { "variant": ["default", "ghost"], "size": "sm" }
+      },
+      {
+        "id": "icon-only-label",
+        "rule": "**Icon-only actions,** using a square `icon-*` size. These must have an accessible label, and should show a tooltip with that label so sighted users can learn the icon too.",
+        "props": { "size": ["icon-xs", "icon-sm", "icon", "icon-lg"] }
+      },
+      {
+        "id": "link-as-button",
+        "rule": "**A link that should look like a button:** render it as the link with `asChild`. Assistive technology announces links and buttons differently, so navigation should always be a real link.",
+        "props": { "asChild": "true" }
+      },
+      {
+        "id": "loading-actions",
+        "rule": "**Actions that take a moment,** such as saving or submitting: set `loading` while the action runs. The button keeps its size and label for screen readers, and ignores repeat clicks.",
+        "props": { "loading": "true" }
+      },
+      {
+        "id": "labels-wrap",
+        "rule": "**Labels of any length or language.** Text buttons wrap onto more lines instead of overflowing their row. Don't shorten labels to fit."
+      },
+      {
+        "id": "label-verb",
+        "group": "Writing labels",
+        "rule": "Start with a verb and say what happens: \"Save changes\", \"Delete project\". Avoid vague labels like \"OK\" or \"Submit\"."
+      },
+      {
+        "id": "label-short",
+        "group": "Writing labels",
+        "rule": "Use sentence case and keep it short (two or three words where possible)."
+      }
+    ],
+    "dont": [
+      {
+        "id": "no-button-navigation",
+        "rule": "**Navigating to another page when a plain text link would do.** If it must look like a button, use `asChild` with a real link rather than a button that changes the page.",
+        "props": { "asChild": "true" }
+      },
+      {
+        "id": "not-a-status",
+        "rule": "**Showing a status or tag.** Use `Badge`."
+      },
+      {
+        "id": "no-competing-primaries",
+        "rule": "**Several `default` buttons competing in one area.** Pick one primary action and use `secondary`, `outline` or `ghost` for the rest.",
+        "props": { "variant": ["default", "secondary", "outline", "ghost"] }
+      },
+      {
+        "id": "link-variant-not-navigation",
+        "rule": "**`link` variant for navigation.** Use `link` only for an in-page action that should look low-emphasis. For going somewhere, use a real link.",
+        "props": { "variant": "link" }
+      },
+      {
+        "id": "no-disabled-submit",
+        "rule": "**Disabling a form's submit button until the form is valid.** Keep it clickable and explain what's wrong with field validation instead. Disabled buttons have low contrast and don't tell users why they can't continue. Don't attach a tooltip to a disabled button: it can't be reached by keyboard.",
+        "props": { "disabled": "true" }
+      },
+      {
+        "id": "loading-not-disabled",
+        "rule": "**`disabled` to show that an action is running.** Use `loading`: it keeps the button focusable and tells assistive technology the action is busy.",
+        "props": { "disabled": "true", "loading": "true" }
+      },
+      {
+        "id": "destructive-needs-label",
+        "rule": "**`destructive` as the default or only highlighted action,** or as an icon-only button. A dangerous action should always have a text label that names the consequence.",
+        "props": { "variant": "destructive" }
+      }
+    ]
   },
   "a11y": {
     "focusVisible": true,

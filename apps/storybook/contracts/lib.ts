@@ -54,6 +54,37 @@ export type ContractPart = {
   visibleWhen?: { prop?: string; child?: string };
 };
 
+export type UsageRule = {
+  id: string;
+  rule: string;
+  group?: string;
+  props?: Record<string, string | string[]>;
+};
+
+export type Usage = { do: UsageRule[]; dont: UsageRule[] };
+
+// Renders a contract's usage rules as the "When to use" / "When not to use"
+// sections of a Guidelines page.
+export function usageMarkdown(usage: Usage): string {
+  const list = (rules: UsageRule[]) => rules.map((r) => `- ${r.rule}`).join("\n");
+  const section = (title: string, rules: UsageRule[]) => {
+    const ungrouped = rules.filter((r) => !r.group);
+    const groups = [...new Set(rules.flatMap((r) => (r.group ? [r.group] : [])))];
+    return [
+      `## ${title}`,
+      list(ungrouped),
+      ...groups.flatMap((g) => [`### ${g}`, list(rules.filter((r) => r.group === g))]),
+    ].join("\n\n");
+  };
+  return `${section("When to use", usage.do)}\n\n${section("When not to use", usage.dont)}`;
+}
+
+// Replaces the <!-- usage --> … <!-- /usage --> block of a guide with the
+// rules from the contract, so the rules are written in one place only.
+export function withUsage(guide: string, usage: Usage): string {
+  return guide.replace(/<!-- usage -->[\s\S]*?<!-- \/usage -->/, usageMarkdown(usage));
+}
+
 export type Contract = {
   id: string;
   name: string;
@@ -64,6 +95,7 @@ export type Contract = {
   props: ContractProp[];
   states: string[];
   figmaStatePreviews?: boolean;
+  usage?: Usage;
   anatomy: {
     root: {
       tokens: Record<string, string>;
