@@ -4,8 +4,19 @@
  */
 @layer components {
   .lab-product-card {
-    @apply flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-transparent transition-all outline-none;
+    @apply relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-transparent transition-all outline-none;
     @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    /* With `link`, the ring goes around the card, not just the name. */
+    @apply has-[[data-slot=product-card-link]:focus-visible]:border-ring has-[[data-slot=product-card-link]:focus-visible]:ring-3 has-[[data-slot=product-card-link]:focus-visible]:ring-ring/30;
+  }
+
+  /*
+   * The `link` prop's anchor: only the name is the link, but its ::after
+   * covers the card (the root is `relative`) so the whole card is clickable.
+   * Later interactive parts can sit above it with `relative z-10`.
+   */
+  .lab-product-card__link {
+    @apply text-inherit no-underline outline-none after:absolute after:inset-0;
   }
 
   /* Also styles the empty tile shown when the image fails to load. */
@@ -25,14 +36,35 @@
     @apply line-clamp-2 font-heading text-sm leading-normal font-semibold;
   }
 
-  /* mt-auto pins the price to the bottom so prices line up across a row. */
+  /* Single star, the value and the review count, on one line. */
+  .lab-product-card__rating {
+    @apply flex min-w-0 items-center gap-1 text-xs font-medium tabular-nums [&>svg]:size-3 [&>svg]:shrink-0;
+  }
+
+  .lab-product-card__rating-count {
+    @apply font-normal text-muted-foreground;
+  }
+
+  /*
+   * mt-auto pins the price to the bottom so prices line up across a row. On
+   * sale, the original price follows it and wraps below when space runs out.
+   */
   .lab-product-card__price {
-    @apply mt-auto pt-1 text-base font-semibold tabular-nums;
+    @apply mt-auto flex flex-wrap items-baseline gap-x-2 pt-1 text-base font-semibold tabular-nums;
+  }
+
+  .lab-product-card__compare-price {
+    @apply text-sm font-normal text-muted-foreground line-through;
+  }
+
+  /* Read by screen readers, not shown (e.g. "Original price" before the struck price). */
+  .lab-product-card__visually-hidden {
+    @apply sr-only;
   }
 
   /* Variants */
 
   .lab-product-card--default {
-    @apply border-border bg-card text-card-foreground [a]:hover:bg-muted/50;
+    @apply border-border bg-card text-card-foreground [a]:hover:bg-muted/50 has-[[data-slot=product-card-link]:hover]:bg-muted/50;
   }
 }

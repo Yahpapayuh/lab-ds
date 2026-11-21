@@ -1,0 +1,10 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "../Badge.stories";
+// The guide lives next to the component; its usage rules live in the contract.
+import guide from "../../../../packages/ui/src/components/Badge/badge.md?raw";
+import contract from "../../contracts/badge.contract.json";
+import { withUsage } from "../../contracts/lib";
+
+<Meta of={BadgeStories} name="Guidelines" />
+
+<Markdown>{withUsage(guide, contract.usage)}</Markdown>

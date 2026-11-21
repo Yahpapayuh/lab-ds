@@ -1,0 +1,10 @@
+import { Markdown, Meta } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "../Button.stories";
+// The guide lives next to the component; its usage rules live in the contract.
+import guide from "../../../../packages/ui/src/components/Button/button.md?raw";
+import contract from "../../contracts/button.contract.json";
+import { withUsage } from "../../contracts/lib";
+
+<Meta of={ButtonStories} name="Guidelines" />
+
+<Markdown>{withUsage(guide, contract.usage)}</Markdown>

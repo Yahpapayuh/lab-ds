@@ -62,6 +62,12 @@ type ButtonProps = React.ComponentProps<"button"> & {
   size?: ButtonSize;
   /** Render the single child element instead of a `<button>`, merging props onto it. */
   asChild?: boolean;
+  /**
+   * Shows a spinner over the label while an action runs. The button keeps its
+   * width and stays focusable, and clicks are ignored (including form submits
+   * and link navigation) until `loading` is false again.
+   */
+  loading?: boolean;
 };
 
 function Button({
@@ -69,18 +75,59 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  loading = false,
+  children,
+  onClick,
+  "aria-disabled": ariaDisabled,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot.Root : "button";
+  const rootProps = {
+    "data-slot": "button",
+    "data-variant": variant,
+    "data-size": size,
+    "data-loading": loading || undefined,
+    "aria-busy": loading || undefined,
+    "aria-disabled": loading || ariaDisabled,
+    onClick: loading ? preventClick : onClick,
+    className: cn(buttonVariants({ variant, size }), className),
+    ...props,
+  };
+  const spinner = loading ? <Spinner /> : null;
 
+  // Slot needs the child and the spinner as direct children (not a
+  // fragment); Slottable marks which one becomes the rendered element.
+  return asChild ? (
+    <Slot.Root {...rootProps}>
+      <Slot.Slottable>{children}</Slot.Slottable>
+      {spinner}
+    </Slot.Root>
+  ) : (
+    <button {...rootProps}>
+      {children}
+      {spinner}
+    </button>
+  );
+}
+
+// Blocks the action, a form submit and link navigation while loading.
+function preventClick(event: React.MouseEvent) {
+  event.preventDefault();
+}
+
+function Spinner() {
   return (
-    <Comp
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
-    />
+    <svg
+      data-slot="button-spinner"
+      className="lab-button__spinner"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M21 12a9 9 0 1 1-6.22-8.56" />
+    </svg>
   );
 }
 

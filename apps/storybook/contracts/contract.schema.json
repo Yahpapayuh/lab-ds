@@ -66,6 +66,23 @@
         }
       }
     },
+    "usageRule": {
+      "type": "object",
+      "required": ["id", "rule"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Stable name so docs, reviews and agents can cite the rule." },
+        "rule": { "type": "string", "description": "The rule in Markdown, rendered on the Guidelines page." },
+        "group": { "type": "string", "description": "Optional subheading the rule is listed under." },
+        "props": {
+          "type": "object",
+          "description": "Prop values the rule is about. Checked against the contract's props on the Contract page.",
+          "additionalProperties": {
+            "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }]
+          }
+        }
+      }
+    },
     "part": {
       "type": "object",
       "required": ["element"],
@@ -111,6 +128,16 @@
       "uniqueItems": true
     },
     "figmaStatePreviews": { "type": "boolean" },
+    "usage": {
+      "type": "object",
+      "description": "The single home of the component's usage rules. The <name>.md guide explains them but does not repeat them.",
+      "required": ["do", "dont"],
+      "additionalProperties": false,
+      "properties": {
+        "do": { "type": "array", "items": { "$ref": "#/definitions/usageRule" } },
+        "dont": { "type": "array", "items": { "$ref": "#/definitions/usageRule" } }
+      }
+    },
     "anatomy": {
       "type": "object",
       "required": ["root"],

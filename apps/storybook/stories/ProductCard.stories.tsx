@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { expect, within } from "storybook/test";
+
 import { ProductCard } from "@yuhpapayuh/lab-ds";
 
 import { readDataset, withDatasetToggle, type Dataset } from "./stress/DatasetToggle";
@@ -28,6 +30,56 @@ export const Default: Story = {};
 export const LongName: Story = {
   args: { productName: "Trail Runner Pro Waterproof Edition with Extra Cushioning" },
 };
+/**
+ * `link` makes only the product name a link and stretches its click area over
+ * the card. Screen readers announce just "Trail Runner, link"; the whole card
+ * is clickable, with a hover background and a focus ring around the card.
+ */
+export const LinkedName: Story = {
+  args: { link: <a href="#product" /> },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const link = canvas.getByRole("link", { name: "Trail Runner" });
+    await expect(link).toHaveAttribute("data-slot", "product-card-link");
+    await expect(canvas.getAllByRole("link")).toHaveLength(1);
+    link.focus();
+    await expect(link).toHaveFocus();
+  },
+};
+
+/**
+ * `compareAtPrice` shows the original price struck through after the sale
+ * price. Screen readers hear "Original price" (`compareAtPriceLabel`) first.
+ */
+export const OnSale: Story = {
+  args: { compareAtPrice: 159 },
+};
+
+/** `rating` and `reviewCount`: one star, the value and the count, read as one label. */
+export const WithRating: Story = {
+  args: { rating: 4.5, reviewCount: 1200 },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByRole("img", { name: "Rated 4.5 out of 5, 1,200 reviews" }),
+    ).toBeInTheDocument();
+  },
+};
+
+/** Thai page: prices, rating and screen-reader labels in Thai. */
+export const OnSaleThai: Story = {
+  args: {
+    price: 3590,
+    compareAtPrice: 4590,
+    currency: "THB",
+    locale: "th-TH",
+    rating: 4.8,
+    reviewCount: 326,
+    compareAtPriceLabel: "ราคาปกติ",
+    ratingLabel: "คะแนน 4.8 จาก 5 จาก 326 รีวิว",
+  },
+};
+
+/** Older pattern: the whole card is one link. Prefer `LinkedName`. */
 export const AsLink: Story = {
   args: { asChild: true, children: <a href="#product" /> },
 };

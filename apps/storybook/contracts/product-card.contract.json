@@ -62,6 +62,56 @@
       }
     },
     {
+      "name": "compareAtPrice",
+      "description": "Price before a discount. Shown struck through after price, with a screen-reader label, when it is a valid number greater than price; ignored otherwise.",
+      "type": "number",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "compareAtPrice" }
+      }
+    },
+    {
+      "name": "compareAtPriceLabel",
+      "description": "Screen-reader text read before compareAtPrice, in the page's language.",
+      "type": "text",
+      "default": "Original price",
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "compareAtPriceLabel" }
+      }
+    },
+    {
+      "name": "rating",
+      "description": "Average rating from 0 to 5, shown with one star. Omitted when missing or out of range.",
+      "type": "number",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "rating" }
+      }
+    },
+    {
+      "name": "reviewCount",
+      "description": "Number of reviews, shown in brackets after the rating. Ignored without rating or when not a whole number \u2265 0.",
+      "type": "number",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "reviewCount" }
+      }
+    },
+    {
+      "name": "ratingLabel",
+      "description": "Accessible name for the rating, in the page's language. Defaults to \"Rated 4.5 out of 5, 120 reviews\".",
+      "type": "text",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "ratingLabel" }
+      }
+    },
+    {
       "name": "currency",
       "description": "ISO 4217 code used to format price. An invalid code falls back to \"129.50 code\" instead of throwing.",
       "type": "text",
@@ -106,8 +156,18 @@
       }
     },
     {
+      "name": "link",
+      "description": "An empty link element (<a href=\"…\" /> or a router Link). The product name becomes that link and its click area is stretched over the card, so the link's name is just the product name. Makes the image decorative unless imageAlt is set. Preferred over asChild.",
+      "type": "node",
+      "default": null,
+      "bindings": {
+        "figma": null,
+        "code": { "prop": "link" }
+      }
+    },
+    {
       "name": "asChild",
-      "description": "Render the single child element (for example <a href=\"…\" />) as the card root, with the image and text placed inside it.",
+      "description": "Render the single child element (for example <a href=\"…\" />) as the card root, with the image and text placed inside it, so all of it becomes the link's name. Prefer link. Ignored when link is set.",
       "type": "boolean",
       "default": false,
       "bindings": {
@@ -186,6 +246,11 @@
           "content": { "prop": "brandName" },
           "visibleWhen": { "prop": "brandName" }
         },
+        "link": {
+          "description": "data-slot=\"product-card-link\". The link element passed as link, wrapping the product name inside the name part. Its ::after covers the card so the whole card is clickable; the card shows the focus ring and hover background.",
+          "element": "a",
+          "visibleWhen": { "prop": "link" }
+        },
         "name": {
           "description": "data-slot=\"product-card-name\". Two lines at most.",
           "element": "span",
@@ -197,6 +262,11 @@
             "line-clamp": "{product-card.name.max-lines}"
           },
           "content": { "prop": "productName" }
+        },
+        "rating": {
+          "description": "data-slot=\"product-card-rating\". role=\"img\" named by ratingLabel: a star, the value and the review count in muted text.",
+          "element": "span",
+          "visibleWhen": { "prop": "rating" }
         },
         "price": {
           "description": "data-slot=\"product-card-price\". Pinned to the bottom of the body.",
@@ -210,9 +280,90 @@
           },
           "content": { "prop": "price" },
           "visibleWhen": { "prop": "price" }
+        },
+        "comparePrice": {
+          "description": "data-slot=\"product-card-compare-price\". An <s> inside the price line, after the price, with compareAtPriceLabel read first by screen readers. The price gets data-sale while it shows.",
+          "element": "s",
+          "visibleWhen": { "prop": "compareAtPrice" }
         }
       }
     }
+  },
+  "usage": {
+    "do": [
+      {
+        "id": "catalog-grids",
+        "rule": "**Catalog and listing pages:** products shown side by side in a responsive grid. The card fills its grid cell, and prices are pinned to the bottom so they line up across a row even when names are different lengths."
+      },
+      {
+        "id": "card-as-link",
+        "rule": "**A card that opens a product page:** pass the page's link as `link`, e.g. `link={<a href=\"/p/1\" />}` or your router's `<Link href=\"/p/1\" />`. Only the product name is the link, so screen readers announce just the name, but the whole card is clickable and gets a hover style and keyboard focus ring. Prefer it over `asChild`, which turns the whole card into one link whose name is everything in it.",
+        "props": {
+          "link": "element"
+        }
+      },
+      {
+        "id": "min-cell-width",
+        "rule": "**Grid cells at least 11rem (176px) wide,** for example `grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]`. Below that, the name wraps after a word or two and long prices crowd the cell."
+      },
+      {
+        "id": "sale-price",
+        "rule": "**Discounts:** pass the price before the discount as `compareAtPrice`. It shows struck through after the current price, and screen readers hear `compareAtPriceLabel` first, so set that in the page's language (\"ราคาปกติ\").",
+        "props": {
+          "compareAtPrice": "number"
+        }
+      },
+      {
+        "id": "ratings",
+        "rule": "**Ratings, when the product has reviews:** pass `rating` (0–5) and `reviewCount`. Leave them out for products with no reviews rather than showing 0. Set `ratingLabel` in the page's language.",
+        "props": {
+          "rating": "number"
+        }
+      },
+      {
+        "id": "any-currency",
+        "rule": "**Prices in any currency or locale:** the price is formatted for you from a number, a currency code and a locale."
+      },
+      {
+        "id": "no-cart-button",
+        "rule": "**General retail listings without an \"Add to cart\" button.** Research shows a per-item cart button is usually unnecessary on listing pages; shoppers open the product first."
+      },
+      {
+        "id": "image-always",
+        "group": "Images",
+        "rule": "Every product should have an image. Items without one get overlooked."
+      },
+      {
+        "id": "image-alt",
+        "group": "Images",
+        "rule": "The image's description defaults to the product name, and to empty (decorative) when you pass `link`, so screen readers don't hear the name twice. With `asChild`, pass an empty `imageAlt` yourself. Write a real description only when the image adds information the text doesn't, such as the colour shown."
+      }
+    ],
+    "dont": [
+      {
+        "id": "not-detail-page",
+        "rule": "**Product detail pages.** The card shows only a two-line name and no description, so it can't hold full product information."
+      },
+      {
+        "id": "no-inner-actions",
+        "rule": "**Cards that need buttons inside them,** such as \"Add to cart\" (common in grocery, where shoppers add many items quickly). The card has no slot for actions yet, and with `asChild` the whole card is a link, which can't contain other interactive elements.",
+        "props": {
+          "asChild": "true"
+        }
+      },
+      {
+        "id": "no-extra-fields",
+        "rule": "**Listings that need colour or size choices or an \"in cart\" marker.** The card has no swatches or option pickers: each would add more controls to every card in the grid. Show options on the product page; if shoppers need to know they exist, say so in the name (\"… in 4 colours\")."
+      },
+      {
+        "id": "long-names-mobile",
+        "rule": "**Showing a long product name in full.** Names stop at two lines, which is enough to tell products apart in a listing; the full name stays in the tooltip and is read in full by screen readers. Put the complete name on the product page."
+      },
+      {
+        "id": "not-a-product",
+        "rule": "**Content that isn't a product.** The fields are fixed (image, brand, name, price)."
+      }
+    ]
   },
   "a11y": {
     "focusVisible": true,

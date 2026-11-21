@@ -16,7 +16,7 @@ import { Check, Code, Page, Pill, RawJson, Section, Table, Td } from "./ui";
 export type CheckResult = { label: ReactNode; ok: boolean | null; detail?: ReactNode };
 
 /** State the live preview can force. Hover/active/focus need a real pointer or keyboard. */
-export type PreviewState = "rest" | "disabled" | "aria-invalid" | "aria-expanded";
+export type PreviewState = "rest" | "disabled" | "aria-invalid" | "aria-expanded" | "loading";
 
 /** Anatomy names that aren't CSS longhands, mapped to one we can read back. */
 const readableProperty: Record<string, string | null> = {
@@ -136,6 +136,31 @@ export function ComponentContract({
     detail: missing.length ? `missing: ${missing.join(", ")}` : null,
   });
 
+  if (contract.usage) {
+    const rules = [...contract.usage.do, ...contract.usage.dont];
+    const badRefs = rules.flatMap((r) =>
+      Object.entries(r.props ?? {}).flatMap(([name, value]) => {
+        const prop = contract.props.find((p) => p.name === name);
+        if (!prop) return [`${r.id}: no prop ${name}`];
+        const allowed = typeof prop.type === "object" ? prop.type.enum : prop.type === "boolean" ? ["true", "false"] : null;
+        const values = Array.isArray(value) ? value : [value];
+        return allowed ? values.filter((v) => !allowed.includes(v)).map((v) => `${r.id}: ${name}=${v}`) : [];
+      }),
+    );
+    const ids = rules.map((r) => r.id);
+    const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+    staticChecks.push({
+      label: "Every usage rule refers to a real prop and value",
+      ok: badRefs.length === 0,
+      detail: badRefs.length ? badRefs.join(" · ") : `${rules.length} rules`,
+    });
+    staticChecks.push({
+      label: "Usage rule ids are unique",
+      ok: dupes.length === 0,
+      detail: dupes.length ? `duplicated: ${dupes.join(", ")}` : null,
+    });
+  }
+
   // ---- DOM checks against rendered samples ----
   const sampleRef = useRef<HTMLDivElement>(null);
   const [domChecks, setDomChecks] = useState<CheckResult[]>([]);
@@ -152,7 +177,7 @@ export function ComponentContract({
   const initial = { ...Object.fromEntries(contract.props.map((p) => [p.name, p.default])), ...initialProps };
   const previewStates: PreviewState[] = [
     "rest",
-    ...(["disabled", "aria-invalid", "aria-expanded"] as const).filter((s) => contract.states.includes(s)),
+    ...(["disabled", "aria-invalid", "aria-expanded", "loading"] as const).filter((s) => contract.states.includes(s)),
   ];
   const [props, setProps] = useState<Record<string, unknown>>(initial);
   const [state, setState] = useState<PreviewState>("rest");

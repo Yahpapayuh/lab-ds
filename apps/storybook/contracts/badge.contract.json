@@ -53,7 +53,7 @@
       }
     }
   ],
-  "states": ["hover", "focus-visible", "aria-invalid"],
+  "states": ["hover", "focus-visible"],
   "figmaStatePreviews": false,
   "anatomy": {
     "root": {
@@ -81,10 +81,6 @@
           "border-color": "{badge.focus.border}",
           "ring-color": "{badge.variant.{variant}.focus-ring}",
           "ring-width": "{badge.focus.ring-width}"
-        },
-        "aria-invalid": {
-          "border-color": "{badge.invalid.border}",
-          "ring-color": "{badge.invalid.ring}"
         }
       },
       "layout": {
@@ -120,6 +116,85 @@
         }
       }
     }
+  },
+  "usage": {
+    "do": [
+      {
+        "id": "status-in-lists",
+        "rule": "**Status** of an item in a list or table row, such as a member who is \"Active\", \"Invited\" or \"Expired\". Use a badge when the status needs to stand out while scanning a list."
+      },
+      {
+        "id": "counts",
+        "rule": "**Count** next to a heading, such as the number of members in a section. Show the number only, formatted for the user's locale, and make it clear what is being counted (the heading or label beside it)."
+      },
+      {
+        "id": "tags",
+        "rule": "**Tags or categories**, shown as a wrapping row of short labels."
+      },
+      {
+        "id": "short-labels",
+        "rule": "**Short labels only:** one or two words, sentence case. For statuses, past tense often reads best (\"Refunded\", \"Expired\"). A badge is one line, never wraps, and is at most 10rem wide (or narrower if its container is)."
+      },
+      {
+        "id": "not-colour-alone",
+        "group": "Writing and colour",
+        "rule": "**Don't rely on colour alone.** The text must carry the meaning; the colour only reinforces it."
+      },
+      {
+        "id": "consistent-variants",
+        "group": "Writing and colour",
+        "rule": "**Be consistent.** The same status always gets the same variant everywhere in the product."
+      },
+      {
+        "id": "few-statuses",
+        "group": "Writing and colour",
+        "rule": "**Use as few different statuses as possible.** Sometimes no badge at all is the clearest \"normal\" state."
+      }
+    ],
+    "dont": [
+      {
+        "id": "one-row-of-badges",
+        "rule": "**More badges than fit on one line.** Show the ones that fit, then a `secondary` badge with the rest as a count (\"+3\"), and list them all on the detail view. No fixed number works for every layout, so let the available width decide.",
+        "props": {
+          "variant": "secondary"
+        }
+      },
+      {
+        "id": "no-ghost",
+        "rule": "**The `ghost` variant.** It is deprecated: with no fill or border it reads as plain text, and its hover suggests it can be clicked. Use `secondary` for low-emphasis labels and counts, or plain text.",
+        "props": {
+          "variant": "ghost"
+        }
+      },
+      {
+        "id": "not-an-action",
+        "rule": "**To trigger an action.** Use `Button`. A badge has no click behaviour of its own."
+      },
+      {
+        "id": "not-a-link",
+        "rule": "**As a link.** Badges that look like buttons or links confuse users, and industry guidance advises against making them interactive. The `link` variant is deprecated for this reason.",
+        "props": {
+          "asChild": "true",
+          "variant": "link"
+        }
+      },
+      {
+        "id": "not-long-text",
+        "rule": "**For long or important text that must be read in full.** Text past the width limit is cut off with an ellipsis. The full text appears in a tooltip on mouse hover, but keyboard and touch users can't open it. Keep status labels under about 20 characters so they never truncate."
+      },
+      {
+        "id": "not-validation",
+        "rule": "**For form validation messages.** Show errors next to the field. A badge isn't a form control."
+      },
+      {
+        "id": "not-plain-info",
+        "rule": "**For plain descriptive information** that doesn't need to stand out. Use body text."
+      },
+      {
+        "id": "not-user-chips",
+        "rule": "**For labels users create or remove themselves.** These are chips, which this library doesn't have yet."
+      }
+    ]
   },
   "a11y": {
     "focusVisible": true,

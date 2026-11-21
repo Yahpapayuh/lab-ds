@@ -47,12 +47,13 @@ describe("theme.css", () => {
       "lab-button",
       ...buttonVariantOptions.map((v) => `lab-button--${v}`),
       ...buttonSizeOptions.map((s) => `lab-button--size-${s}`),
+      "lab-button__spinner",
       "lab-badge",
       "lab-badge__label",
       ...badgeVariantOptions.map((v) => `lab-badge--${v}`),
       "lab-product-card",
       ...productCardVariantOptions.map((v) => `lab-product-card--${v}`),
-      ...["image", "body", "brand", "name", "price"].map((p) => `lab-product-card__${p}`),
+      ...["image", "body", "brand", "name", "link", "rating", "rating-count", "price", "compare-price", "visually-hidden"].map((p) => `lab-product-card__${p}`),
     ];
     for (const cls of classes) {
       // Selector start, not a prefix of a longer class (`--size-icon` vs `--size-icon-sm`).
