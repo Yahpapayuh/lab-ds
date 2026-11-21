@@ -7,13 +7,21 @@ A product tile showing a square image, brand, product name and price, for browsi
 ## When to use
 
 - **Catalog and listing pages:** products shown side by side in a responsive grid. The card fills its grid cell, and prices are pinned to the bottom so they line up across a row even when names are different lengths.
-- **A card that opens a product page:** render the whole card as a link with `asChild`. Linked cards get a hover style and a keyboard focus ring.
+- **A card that opens a product page:** render the whole card as a link with `asChild`. Linked cards get a hover style and a keyboard focus ring. Screen readers read everything in the card as the link's name, so keep the content short. TODO: accessibility guidance prefers linking only the product name and making it cover the card; this isn't supported today.
 - **Prices in any currency or locale:** the price is formatted for you from a number, a currency code and a locale.
+- **General retail listings without an "Add to cart" button.** Research shows a per-item cart button is usually unnecessary on listing pages; shoppers open the product first.
+
+### Images
+
+- Every product should have an image. Items without one get overlooked.
+- The image's description defaults to the product name. When the card is a link and the name is visible, pass an empty `imageAlt` so screen readers don't hear the name twice. Write a real description only when the image adds information the text doesn't, such as the colour shown.
 
 ## When not to use
 
 - **Product detail pages.** The card shows only a two-line name and no description, so it can't hold full product information.
-- **Cards that need buttons inside them,** such as "Add to cart". The card has no slot for actions, and a card rendered as a link can't contain other interactive elements.
+- **Cards that need buttons inside them,** such as "Add to cart" (common in grocery, where shoppers add many items quickly). The card has no slot for actions, and a card rendered as a link can't contain other interactive elements.
+- **Listings that need ratings, colour or size options, a sale price or an "in cart" marker.** The card has no place for them. TODO: research ranks ratings and variations as near-essential on listings; decide whether to add them.
+- **Long product names on small screens.** Names stop at two lines; mobile listings often need three or four. TODO: confirm whether two lines is enough.
 - **Content that isn't a product.** The fields are fixed (image, brand, name, price).
 - TODO: guidance on very narrow layouts. The stories use grid cells at least 11rem wide; no minimum width is documented.
 
@@ -22,7 +30,7 @@ A product tile showing a square image, brand, product name and price, for browsi
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `image` | image URL | required | Always shown as a square, cropped to fill. If it fails to load, an empty muted tile is shown instead of a broken-image icon. |
-| `imageAlt` | text | the product name | Description of the image for screen readers. |
+| `imageAlt` | text | the product name | Description of the image for screen readers. Pass `""` when the image only repeats the name. |
 | `productName` | text | required | Shown on up to two lines, then cut off with an ellipsis. The full name appears on hover. |
 | `brandName` | text | required | Small uppercase line above the name, one line with an ellipsis. Pass an empty string to hide it. |
 | `price` | number | none | Hidden when missing, not a number, or negative. A price of `0` is shown. |
@@ -73,3 +81,7 @@ import { ProductCard } from "@yuhpapayuh/lab-ds";
   className="w-64"
 />
 ```
+
+## References
+
+[Inclusive Components: Cards](https://inclusive-components.design/cards/) · [W3C alt decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) · [Baymard: product listing information](https://baymard.com/blog/product-listing-information) · [Baymard: add-to-cart buttons](https://baymard.com/blog/grocery-add-to-cart-buttons) · [Baymard: in-cart marker](https://baymard.com/blog/highlight-products-if-in-users-cart)

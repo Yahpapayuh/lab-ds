@@ -6,20 +6,28 @@ Triggers an action or event, such as saving, confirming, cancelling or opening a
 
 ## When to use
 
-- **Actions on a page, dialog, form or toolbar.** Use one `default` (primary) button per context for the main action.
-- **Pairs of actions,** as in a dialog: `outline` for the secondary choice ("Cancel") next to a `default` primary ("Save").
+- **Actions on a page, dialog, form or toolbar.** Use one `default` (primary) button per view or region for the main action.
+- **Pairs of actions,** as in a dialog: `outline` for the alternative ("Cancel") next to a `default` primary ("Save"). Put the primary on the right in dialogs and step-by-step flows.
+- **A lower-priority action that stands on its own,** such as a secondary action in a sidebar: `secondary`.
 - **Toolbars:** `default` for the main action and `ghost` for the others, in a smaller size.
-- **Icon-only actions,** using a square `icon-*` size. These must have an accessible label.
-- **A link that should look like a button:** render it as the link with `asChild`.
-- **Labels of any length or language.** Text buttons wrap onto more lines instead of overflowing their row.
+- **Icon-only actions,** using a square `icon-*` size. These must have an accessible label, and should show a tooltip with that label so sighted users can learn the icon too.
+- **A link that should look like a button:** render it as the link with `asChild`. Assistive technology announces links and buttons differently, so navigation should always be a real link.
+- **Labels of any length or language.** Text buttons wrap onto more lines instead of overflowing their row. Don't shorten labels to fit.
+
+### Writing labels
+
+- Start with a verb and say what happens: "Save changes", "Delete project". Avoid vague labels like "OK" or "Submit".
+- Use sentence case and keep it short (two or three words where possible).
 
 ## When not to use
 
 - **Navigating to another page when a plain text link would do.** If it must look like a button, use `asChild` with a real link rather than a button that changes the page.
 - **Showing a status or tag.** Use `Badge`.
 - **Several `default` buttons competing in one area.** Pick one primary action and use `secondary`, `outline` or `ghost` for the rest.
-- TODO: guidance on when to choose `secondary` over `outline`. The stories use both for secondary actions without saying why.
-- TODO: guidance on when to use the `link` variant instead of a real text link.
+- **`link` variant for navigation.** Use `link` only for an in-page action that should look low-emphasis. For going somewhere, use a real link.
+- **Disabling a form's submit button until the form is valid.** Keep it clickable and explain what's wrong with field validation instead. Disabled buttons have low contrast and don't tell users why they can't continue. Don't attach a tooltip to a disabled button: it can't be reached by keyboard.
+- **`destructive` as the default or only highlighted action,** or as an icon-only button. A dangerous action should always have a text label that names the consequence.
+- TODO: there is no loading state. Guidance elsewhere is to show progress inside the button and block repeat clicks while an action runs; decide whether Button should support this.
 
 ## Props and variants
 
@@ -27,7 +35,7 @@ Triggers an action or event, such as saving, confirming, cancelling or opening a
 | --- | --- | --- | --- |
 | `variant` | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` | `default` | Visual prominence, see below. |
 | `size` | `xs`, `sm`, `default`, `lg`, `icon-xs`, `icon-sm`, `icon`, `icon-lg` | `default` | Height, padding and icon size. `icon-*` sizes are square and hold a single icon. |
-| `disabled` | `true` / `false` | `false` | Faded and not clickable. |
+| `disabled` | `true` / `false` | `false` | Faded and not clickable. Use sparingly, see above. |
 | `asChild` | `true` / `false` | `false` | Renders the button as the element you pass in, usually a link (`<a href="…">`), keeping the button's look. |
 | `children` | text, optionally with an icon before or after it | `"Button"` in Storybook | The label. |
 
@@ -35,14 +43,14 @@ Any standard button setting (type, click handler, accessible label) also works.
 
 ### Variants
 
-| Variant | Look | Use in the stories |
+| Variant | Look | When to use |
 | --- | --- | --- |
-| `default` | Solid brand colour | Primary action ("Save", "New") |
-| `secondary` | Soft neutral fill | Lower-priority action in a sidebar |
-| `outline` | Border on the page background | Secondary choice in a dialog ("Cancel") |
-| `ghost` | No fill or border until hover | Less important toolbar actions ("Share", "Export") |
-| `destructive` | Light red tint with red text | TODO: no story shows it in context. Presumably delete and other irreversible actions. |
-| `link` | Brand-coloured text, underline on hover | TODO: no story shows it in context |
+| `default` | Solid brand colour | The primary action ("Save", "New"). One per view or region. |
+| `secondary` | Soft neutral fill | A lower-priority action that can stand alone (sidebar action in the stories). |
+| `outline` | Border on the page background | The alternative in a pair, usually "Cancel" (dialog in the stories). |
+| `ghost` | No fill or border until hover | Less important toolbar actions ("Share", "Export"). |
+| `destructive` | Light red tint with red text | Rare, serious, hard-to-undo actions such as delete, usually as the final confirm step. Colour alone isn't enough: the label must say what will happen. TODO: no story shows it in context. |
+| `link` | Brand-coloured text, underline on hover | Low-emphasis in-page actions. TODO: no story shows it in context. |
 
 ### Sizes
 
@@ -55,6 +63,8 @@ Any standard button setting (type, click handler, accessible label) also works.
 | `icon-xs`, `icon-sm`, `icon`, `icon-lg` | 24, 28, 32 and 36px square | Icon-only buttons |
 
 Text sizes grow taller when a long label wraps. Icon sizes always stay square.
+
+Every size meets the WCAG AA minimum target of 24×24px. None reach the 44×44px recommended for touch (WCAG AAA, Apple), so give small buttons space around them on touch screens. TODO: decide whether a touch-sized option is needed.
 
 ### States
 
@@ -98,3 +108,7 @@ import { Button } from "@yuhpapayuh/lab-ds";
   <Button>Save</Button>
 </div>
 ```
+
+## References
+
+[WAI-ARIA button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) · [WCAG 2.5.8 Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Carbon](https://carbondesignsystem.com/components/button/usage/) · [Atlassian](https://atlassian.design/components/button/usage) · [GOV.UK](https://design-system.service.gov.uk/components/button/) · [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/buttons)
