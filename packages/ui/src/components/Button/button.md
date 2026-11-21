@@ -46,7 +46,7 @@ Any standard button setting (type, click handler, accessible label) also works.
 
 Text sizes grow taller when a long label wraps. Icon sizes always stay square.
 
-Every size meets the WCAG AA minimum target of 24×24px. None reach the 44×44px recommended for touch (WCAG AAA, Apple), so give small buttons space around them on touch screens. TODO: decide whether a touch-sized option is needed.
+Every size meets the WCAG AA minimum target of 24×24px. None reach the 44×44px recommended for touch (WCAG AAA, Apple), and there is no touch size: a separate size would only fit touch-first screens and make every other layout taller. See the `touch-targets` usage rule for what to do on touch screens.
 
 ### States
 

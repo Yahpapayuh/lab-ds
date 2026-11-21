@@ -217,6 +217,13 @@
         "props": { "loading": "true" }
       },
       {
+        "id": "touch-targets",
+        "rule": "**Touch-first screens:** use `lg` and keep at least 8px between buttons. Where a 44×44px target is required (WCAG AAA, Apple), enlarge that button with `className=\"min-h-11\"` (`size-11` for `icon-*` sizes) rather than asking for a new size.",
+        "props": {
+          "size": "lg"
+        }
+      },
+      {
         "id": "labels-wrap",
         "rule": "**Labels of any length or language.** Text buttons wrap onto more lines instead of overflowing their row. Don't shorten labels to fit."
       },

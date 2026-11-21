@@ -1,5 +1,6 @@
 // Server Component: renders library components directly, the way an
 // App Router consumer would.
+import Link from "next/link";
 import { Badge, Button, ProductCard } from "@yuhpapayuh/lab-ds";
 
 import { Counter } from "./counter";
@@ -35,14 +36,12 @@ export default function Page() {
           price={129.5}
         />
         <ProductCard
-          asChild
+          link={<Link href="#product" />}
           image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
           productName="Trail Runner (link)"
           brandName="Acme"
           price={129.5}
-        >
-          <a href="#product" />
-        </ProductCard>
+        />
       </section>
 
       <section>

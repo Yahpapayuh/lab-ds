@@ -3,6 +3,7 @@ import { Slot } from "radix-ui";
 import { cva } from "class-variance-authority";
 
 import { cn } from "../../lib/utils";
+import { warnOnce } from "../../lib/warn";
 
 const badgeVariantOptions = [
   "default",
@@ -55,7 +56,13 @@ function Badge({
   title,
   ...props
 }: BadgeProps) {
-  if (variant in deprecatedVariants) warnDeprecated(variant as DeprecatedVariant);
+  const deprecation = deprecatedVariants[variant];
+  if (deprecation) {
+    warnOnce(
+      `badge-${variant}`,
+      `Badge variant="${variant}" is deprecated and will be removed in the next major version. ${deprecation}`,
+    );
+  }
   const Comp = asChild ? Slot.Root : "span";
   const text = typeof children === "string" || typeof children === "number" ? String(children) : null;
 
@@ -73,30 +80,10 @@ function Badge({
   );
 }
 
-// Consumers' bundlers replace `process.env.NODE_ENV` with a literal, so the
-// warning is dropped from production builds. Typed here because the library
-// doesn't depend on @types/node.
-declare const process: { env: { NODE_ENV?: string } } | undefined;
-
-const deprecatedVariants = {
+const deprecatedVariants: Partial<Record<BadgeVariant, string>> = {
   ghost: 'Use variant="secondary" for low-emphasis labels and counts, or plain text.',
   link: 'Use Button variant="link" or a plain link instead.',
-} satisfies Partial<Record<BadgeVariant, string>>;
-
-type DeprecatedVariant = keyof typeof deprecatedVariants;
-
-const warned = new Set<DeprecatedVariant>();
-
-/** Warns once per variant per page, outside production builds. */
-function warnDeprecated(variant: DeprecatedVariant) {
-  if (warned.has(variant)) return;
-  if (typeof process !== "undefined" && process.env.NODE_ENV === "production") return;
-  warned.add(variant);
-  console.warn(
-    `[lab-ds] Badge variant="${variant}" is deprecated and will be removed in the next major version. ` +
-      deprecatedVariants[variant],
-  );
-}
+};
 
 /** Wrap text children so they can truncate; empty strings render nothing. */
 function wrapText(children: React.ReactNode) {

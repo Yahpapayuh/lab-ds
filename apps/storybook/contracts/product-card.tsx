@@ -50,6 +50,9 @@ function renderPreview(props: Record<string, unknown>) {
       productName={text(props.productName) ?? ""}
       brandName={text(props.brandName) ?? ""}
       price={props.price as number | null}
+      compareAtPrice={props.compareAtPrice as number | null}
+      rating={props.rating as number | null}
+      reviewCount={props.reviewCount as number | null}
       currency={text(props.currency) || undefined}
       locale={text(props.locale) || undefined}
       imageLoading={props.imageLoading as CardProps["imageLoading"]}
@@ -74,6 +77,12 @@ function checks(get: (key: string) => HTMLElement | null): CheckResult[] {
   const img = slot(base, "image") as HTMLImageElement | null;
   const role = base ? (base.getAttribute("role") ?? (base.tagName === "DIV" ? "generic" : "")) : "";
   const link = get("asChild");
+  const named = get("link");
+  const sale = get("sale");
+  const compare = slot(sale, "compare-price");
+  const rating = slot(sale, "rating");
+  const nameLink = named?.querySelector<HTMLElement>("[data-slot=product-card-link]");
+  const after = nameLink ? getComputedStyle(nameLink, "::after") : null;
   const noPrice = ["null", "nan", "negative"].map((k) => [k, slot(get(`price-${k}`), "price")] as const);
   const thb = slot(get("locale"), "price")?.textContent;
   const badCurrency = slot(get("bad-currency"), "price")?.textContent;
@@ -136,6 +145,31 @@ function checks(get: (key: string) => HTMLElement | null): CheckResult[] {
       detail: `line-height ${lineHeight}px · name ${Math.round(nameH)}px`,
     },
     {
+      label: <><Code>compareAtPrice</Code> shows struck through after the price, with its label for screen readers</>,
+      ok:
+        compare?.tagName === "S" &&
+        compare.textContent === "Original price $159.00" &&
+        getComputedStyle(compare).textDecorationLine === "line-through" &&
+        slot(sale, "price")?.hasAttribute("data-sale") === true,
+      detail: `<${compare?.tagName.toLowerCase()}> "${compare?.textContent}" · ${compare ? getComputedStyle(compare).textDecorationLine : "-"}`,
+    },
+    {
+      label: <><Code>rating</Code> and <Code>reviewCount</Code> render as one labelled image</>,
+      ok: rating?.getAttribute("role") === "img" && rating.getAttribute("aria-label") === "Rated 4.5 out of 5, 1,200 reviews",
+      detail: `aria-label "${rating?.getAttribute("aria-label")}"`,
+    },
+    {
+      label: <><Code>link</Code> makes only the name a link and stretches it over the card</>,
+      ok:
+        named?.tagName === "DIV" &&
+        nameLink?.tagName === "A" &&
+        nameLink.textContent === product.productName &&
+        named.querySelectorAll("a").length === 1 &&
+        after?.position === "absolute" &&
+        named.querySelector("img")?.getAttribute("alt") === "",
+      detail: `root <${named?.tagName.toLowerCase()}> · link "${nameLink?.textContent}" · ::after ${after?.position} · img alt "${named?.querySelector("img")?.getAttribute("alt")}"`,
+    },
+    {
       label: <><Code>asChild</Code> renders the child as the card with the content inside</>,
       ok: link?.tagName === "A" && link.dataset.slot === "product-card" && !!slot(link, "name"),
       detail: `rendered <${link?.tagName.toLowerCase()}>`,
@@ -157,6 +191,8 @@ const samples = {
       <ProductCard {...product} productName={longName} />
     </div>
   ),
+  link: <ProductCard {...product} link={<a href="#contract" />} />,
+  sale: <ProductCard {...product} compareAtPrice={159} rating={4.5} reviewCount={1200} />,
   asChild: (
     <ProductCard {...product} asChild>
       <a href="#contract" />

@@ -53,7 +53,7 @@ describe("theme.css", () => {
       ...badgeVariantOptions.map((v) => `lab-badge--${v}`),
       "lab-product-card",
       ...productCardVariantOptions.map((v) => `lab-product-card--${v}`),
-      ...["image", "body", "brand", "name", "price"].map((p) => `lab-product-card__${p}`),
+      ...["image", "body", "brand", "name", "link", "rating", "rating-count", "price", "compare-price", "visually-hidden"].map((p) => `lab-product-card__${p}`),
     ];
     for (const cls of classes) {
       // Selector start, not a prefix of a longer class (`--size-icon` vs `--size-icon-sm`).
