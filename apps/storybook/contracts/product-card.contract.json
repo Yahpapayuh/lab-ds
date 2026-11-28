@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "id": "ds.product-card",
   "name": "ProductCard",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "description": "A product tile: square image, brand, name (two lines at most) and a formatted price pinned to the bottom so prices line up across a row.",
   "tokens": "./product-card.tokens.json",

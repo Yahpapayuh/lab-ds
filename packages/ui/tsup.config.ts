@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { defineConfig } from "tsup";
 
+import { writeDocs } from "./scripts/bundle-docs";
 import { bundleThemeCss } from "./scripts/bundle-theme-css";
 
 export default defineConfig({
@@ -17,5 +18,7 @@ export default defineConfig({
   onSuccess: async () => {
     // Component CSS is not imported from TSX; it ships inside theme.css.
     writeFileSync("dist/theme.css", bundleThemeCss("src/styles/theme.css"));
+    // Component guides, with their usage rules inlined from the contracts.
+    writeDocs("src/components", "dist/docs");
   },
 });

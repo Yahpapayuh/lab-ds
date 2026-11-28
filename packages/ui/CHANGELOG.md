@@ -1,5 +1,32 @@
 # @yuhpapayuh/lab-ds
 
+## 1.0.0
+
+### Major Changes
+
+- First stable release. The public API (`Button`, `Badge`, `ProductCard`, `ThemeProvider`, their `xxxVariants` / `xxxVariantOptions` helpers and prop types, `cn` and `theme.css`) now follows semver.
+  
+  **Breaking:** Badge no longer has the `ghost` and `link` variants. With no fill or border a ghost badge reads as plain text, and badges shouldn't look like links. Replace `variant="ghost"` with `variant="secondary"` or plain text, and `variant="link"` with `Button variant="link"` or a plain link. `BadgeVariant` and `badgeVariantOptions` no longer include them, and the `lab-badge--ghost` / `lab-badge--link` classes are gone from `theme.css`.
+  
+  Also new:
+  
+  - `ThemeProviderProps` type export.
+  - Component guides ship in the package at `dist/docs/` (`button.md`, `badge.md`, `product-card.md`), with their usage rules.
+
+### Minor Changes
+
+- 3c5a697: Button: add a `loading` prop. It shows a spinner over the label, keeps the button's width and focus, sets `aria-busy`, and ignores clicks, form submits and link navigation while true.
+  
+  Badge: remove the `aria-invalid` red border and ring. A badge isn't a form control, so show validation errors next to the field instead.
+- 3dd8288: ProductCard: add a `link` prop. Pass an empty link element (`<a href="…" />` or a router `<Link href="…" />`) and only the product name becomes the link, with its click area stretched over the whole card. Screen readers announce just the product name, the card keeps its hover style and shows the focus ring around the whole card, and the image becomes decorative unless `imageAlt` is set. `asChild` still works but is no longer recommended; it is ignored, with a dev warning, when `link` is also set.
+  
+  ProductCard: a broken image with an empty `imageAlt` is now hidden from assistive technology instead of rendering as an unnamed image.
+- 3dd8288: ProductCard: add `compareAtPrice` for discounts (shown struck through after the price, with a `compareAtPriceLabel` read first by screen readers) and `rating` / `reviewCount` (one star, the value and the count, read as a single label you can localise with `ratingLabel`). Both are left out when their values are missing or invalid.
+
+### Patch Changes
+
+- 12406c1: Add a README with install, Tailwind setup and component usage, and the MIT LICENSE file, to the published package.
+
 ## 0.1.0
 
 ### Minor Changes

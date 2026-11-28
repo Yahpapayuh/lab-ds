@@ -2,7 +2,7 @@
   "$schema": "./contract.schema.json",
   "id": "ds.badge",
   "name": "Badge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "status": "draft",
   "description": "A short status or label. Text truncates with an ellipsis and the badge is capped at 10rem, or its container if narrower.",
   "tokens": "./badge.tokens.json",
@@ -14,7 +14,7 @@
     {
       "name": "variant",
       "description": "Visual style.",
-      "type": { "enum": ["default", "secondary", "outline", "ghost", "destructive", "link"] },
+      "type": { "enum": ["default", "secondary", "outline", "destructive"] },
       "default": "default",
       "bindings": {
         "figma": {
@@ -24,9 +24,7 @@
             "default": "Default",
             "secondary": "Secondary",
             "outline": "Outline",
-            "ghost": "Ghost",
-            "destructive": "Destructive",
-            "link": "Link"
+            "destructive": "Destructive"
           }
         },
         "code": { "prop": "variant" }
@@ -160,22 +158,14 @@
         }
       },
       {
-        "id": "no-ghost",
-        "rule": "**The `ghost` variant.** It is deprecated: with no fill or border it reads as plain text, and its hover suggests it can be clicked. Use `secondary` for low-emphasis labels and counts, or plain text.",
-        "props": {
-          "variant": "ghost"
-        }
-      },
-      {
         "id": "not-an-action",
         "rule": "**To trigger an action.** Use `Button`. A badge has no click behaviour of its own."
       },
       {
         "id": "not-a-link",
-        "rule": "**As a link.** Badges that look like buttons or links confuse users, and industry guidance advises against making them interactive. The `link` variant is deprecated for this reason.",
+        "rule": "**As a link.** Badges that look like buttons or links confuse users, and industry guidance advises against making them interactive.",
         "props": {
-          "asChild": "true",
-          "variant": "link"
+          "asChild": "true"
         }
       },
       {
