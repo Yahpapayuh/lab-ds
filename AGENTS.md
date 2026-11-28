@@ -94,3 +94,5 @@ A Next.js App Router app in the pnpm workspace (`pnpm-workspace.yaml` lists `pac
 ## Releases
 
 Every PR with a user-facing change includes a changeset (`pnpm changeset`). Changesets bumps versions, writes `CHANGELOG.md` and publishes to npm (`pnpm release` builds, then runs `changeset publish`). Keep `version` in `packages/ui/package.json` under Changesets' control. The example app and Storybook are private, and `.changeset/config.json` sets `privatePackages` so they are never versioned or tagged.
+
+Pushes to `develop` build a beta snapshot (`x.y.z-beta.<run number>`) in CI and upload the `.tgz` as an artifact. The snapshot config is set only in the CI checkout, so never commit `snapshot` settings to `.changeset/config.json`. Nothing publishes automatically. `RELEASING.md` covers the manual `npm publish --tag beta` steps.
