@@ -14,7 +14,7 @@ The usage rules live in one place: `usage` in [`apps/storybook/contracts/badge.c
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `default`, `secondary`, `outline`, `ghost`, `destructive`, `link` | `default` | Visual style, see below. |
+| `variant` | `default`, `secondary`, `outline`, `destructive` | `default` | Visual style, see below. |
 | `asChild` | `true` / `false` | `false` | Renders the badge as its child element, for example a link (`<a>`), keeping the badge's look. Badges that are links get a hover style. See "When not to use". |
 | `children` | text, optionally with a small icon before or after it | `"Badge"` in Storybook | The label. An empty label renders nothing. |
 
@@ -26,12 +26,10 @@ The usage rules live in one place: `usage` in [`apps/storybook/contracts/badge.c
 | `secondary` | Soft neutral fill | Pending status ("Invited") and counts |
 | `outline` | Border only, no fill | Tags ("design", "frontend") |
 | `destructive` | Light red tint with red text | Negative status ("Expired") |
-| `ghost` | No fill or border until hover | **Deprecated**, removed in the next major version. With no fill or border it reads as plain text, and its hover suggests it can be clicked. Use `secondary` for low-emphasis labels and counts, or plain text. |
-| `link` | Brand-coloured text, underline on hover | **Deprecated**, removed in the next major version. Badges shouldn't look interactive: use `Button variant="link"` or a plain link. |
 
 ### States
 
-- **Hover:** only badges that are links change on hover, except `ghost` and `link`, which always do.
+- **Hover:** only badges that are links change on hover.
 - **Keyboard focus:** a focus ring, when the badge is focusable (for example a link).
 
 ## Tokens used
@@ -43,9 +41,7 @@ All colours come from the theme, so badges follow light and dark mode and any co
 | `default` | `--primary` (80% on link hover) | `--primary-foreground` | none |
 | `secondary` | `--secondary` (80% on link hover) | `--secondary-foreground` | none |
 | `outline` | none (`--muted` on link hover) | `--foreground` (`--muted-foreground` on link hover) | `--border` |
-| `ghost` | none (`--muted` on hover, 50% in dark mode) | inherits surrounding text (`--muted-foreground` on hover) | none |
 | `destructive` | `--destructive` at 10% (20% in dark mode, 20% on link hover) | `--destructive` | none |
-| `link` | none | `--primary` | none |
 
 Shared tokens:
 

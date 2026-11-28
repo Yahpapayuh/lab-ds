@@ -3,7 +3,7 @@
   "$extensions": {
     "ds": {
       "contract": "ds.badge",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "modes": [
         "light",
         "dark"
@@ -253,90 +253,6 @@
           }
         }
       },
-      "ghost": {
-        "background": {
-          "$type": "color",
-          "$value": "transparent",
-          "$extensions": {
-            "ds": {
-              "css": "transparent",
-              "verify": {
-                "props": {
-                  "variant": "ghost"
-                },
-                "property": "background-color"
-              }
-            }
-          }
-        },
-        "foreground": {
-          "$type": "color",
-          "$value": "{color.foreground}",
-          "$description": "Inherited from the surface (currentColor).",
-          "$extensions": {
-            "ds": {
-              "css": "var(--foreground)",
-              "verify": {
-                "props": {
-                  "variant": "ghost"
-                },
-                "property": "color"
-              }
-            }
-          }
-        },
-        "border": {
-          "$type": "color",
-          "$value": "transparent",
-          "$extensions": {
-            "ds": {
-              "css": "transparent",
-              "utility": "border-transparent",
-              "verify": {
-                "props": {
-                  "variant": "ghost"
-                },
-                "property": "border-top-color"
-              }
-            }
-          }
-        },
-        "background-hover": {
-          "$type": "color",
-          "$value": "{color.muted}",
-          "$description": "Applies on any element, not only links.",
-          "$extensions": {
-            "ds": {
-              "css": "var(--muted)",
-              "utility": "hover:bg-muted",
-              "dark": {
-                "$value": "{color.muted} / 50%",
-                "css": "color-mix(in oklab, var(--muted) 50%, transparent)",
-                "utility": "dark:hover:bg-muted/50"
-              }
-            }
-          }
-        },
-        "foreground-hover": {
-          "$type": "color",
-          "$value": "{color.muted-foreground}",
-          "$extensions": {
-            "ds": {
-              "css": "var(--muted-foreground)",
-              "utility": "hover:text-muted-foreground"
-            }
-          }
-        },
-        "focus-ring": {
-          "$type": "color",
-          "$value": "{badge.focus.ring}",
-          "$extensions": {
-            "ds": {
-              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
-            }
-          }
-        }
-      },
       "destructive": {
         "background": {
           "$type": "color",
@@ -423,111 +339,6 @@
                 "$value": "{color.destructive} / 40%",
                 "css": "color-mix(in oklab, var(--destructive) 40%, transparent)",
                 "utility": "dark:focus-visible:ring-destructive/40"
-              }
-            }
-          }
-        }
-      },
-      "link": {
-        "background": {
-          "$type": "color",
-          "$value": "transparent",
-          "$extensions": {
-            "ds": {
-              "css": "transparent",
-              "verify": {
-                "props": {
-                  "variant": "link"
-                },
-                "property": "background-color"
-              }
-            }
-          }
-        },
-        "foreground": {
-          "$type": "color",
-          "$value": "{color.primary}",
-          "$extensions": {
-            "ds": {
-              "css": "var(--primary)",
-              "utility": "text-primary",
-              "verify": {
-                "props": {
-                  "variant": "link"
-                },
-                "property": "color"
-              }
-            }
-          }
-        },
-        "border": {
-          "$type": "color",
-          "$value": "transparent",
-          "$extensions": {
-            "ds": {
-              "css": "transparent",
-              "utility": "border-transparent",
-              "verify": {
-                "props": {
-                  "variant": "link"
-                },
-                "property": "border-top-color"
-              }
-            }
-          }
-        },
-        "background-hover": {
-          "$type": "color",
-          "$value": "{badge.variant.link.background}",
-          "$description": "Unchanged on hover.",
-          "$extensions": {
-            "ds": {
-              "css": "transparent"
-            }
-          }
-        },
-        "foreground-hover": {
-          "$type": "color",
-          "$value": "{badge.variant.link.foreground}",
-          "$description": "Unchanged on hover.",
-          "$extensions": {
-            "ds": {
-              "css": "var(--primary)"
-            }
-          }
-        },
-        "focus-ring": {
-          "$type": "color",
-          "$value": "{badge.focus.ring}",
-          "$extensions": {
-            "ds": {
-              "css": "color-mix(in oklab, var(--ring) 50%, transparent)"
-            }
-          }
-        },
-        "decoration-hover": {
-          "$type": "other",
-          "$value": "underline",
-          "$description": "Underlined on hover.",
-          "$extensions": {
-            "ds": {
-              "css": "underline",
-              "utility": "hover:underline"
-            }
-          }
-        },
-        "underline-offset": {
-          "$type": "dimension",
-          "$value": "4px",
-          "$extensions": {
-            "ds": {
-              "css": "4px",
-              "utility": "underline-offset-4",
-              "verify": {
-                "props": {
-                  "variant": "link"
-                },
-                "property": "text-underline-offset"
               }
             }
           }

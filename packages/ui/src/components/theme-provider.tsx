@@ -1,7 +1,10 @@
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 
-function ThemeProvider({ children, ...props }: React.ComponentProps<typeof NextThemesProvider>) {
+/** Props for `ThemeProvider`: every next-themes `ThemeProvider` prop. */
+type ThemeProviderProps = React.ComponentProps<typeof NextThemesProvider>;
+
+function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider
       attribute="class"
@@ -64,3 +67,4 @@ function ThemeHotkey() {
 }
 
 export { ThemeProvider };
+export type { ThemeProviderProps };

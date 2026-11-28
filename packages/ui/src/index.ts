@@ -23,4 +23,4 @@ export {
   type ProductCardProps,
   type ProductCardVariant,
 } from "./components/ProductCard";
-export { ThemeProvider } from "./components/theme-provider";
+export { ThemeProvider, type ThemeProviderProps } from "./components/theme-provider";

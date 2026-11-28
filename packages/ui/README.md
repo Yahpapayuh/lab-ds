@@ -17,6 +17,14 @@ A React + TypeScript design system built on [shadcn/ui](https://ui.shadcn.com), 
 npm install @yuhpapayuh/lab-ds
 ```
 
+`react`, `react-dom` and `tailwindcss` are peer dependencies. If your app doesn't have them yet:
+
+```bash
+npm install react@^19 react-dom@^19 tailwindcss@^4
+```
+
+With pnpm or Yarn, use `pnpm add` or `yarn add` instead.
+
 ## Set up styles
 
 Add two imports to your main CSS file, in this order:
@@ -66,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-It accepts every next-themes prop, for example `defaultTheme="light"`.
+It accepts every next-themes prop, for example `defaultTheme="light"`. The props type is exported as `ThemeProviderProps`.
 
 ## Components
 
@@ -99,7 +107,7 @@ Every native `<button>` attribute also works. `icon-*` sizes are square and hold
 
 | Prop | Values | Default |
 | --- | --- | --- |
-| `variant` | `default`, `secondary`, `outline`, `destructive` (`ghost` and `link` are deprecated) | `default` |
+| `variant` | `default`, `secondary`, `outline`, `destructive` | `default` |
 | `asChild` | `boolean` | `false` |
 
 ### ProductCard
@@ -137,6 +145,18 @@ import Link from "next/link";
 - **One instance:** pass `className`. Your Tailwind utilities win over the component styles, for example `<Button className="w-full">`.
 - **Variants elsewhere:** `buttonVariants`, `badgeVariants` and `productCardVariants` return the class names for a variant, so a non-button element can look like a button.
 - **Class merging:** `cn()` combines class names and resolves Tailwind conflicts (clsx + tailwind-merge).
+
+## Component guides
+
+Each component has a guide with its props, variants, states, tokens and when (not) to use it. They ship with the package:
+
+```
+node_modules/@yuhpapayuh/lab-ds/dist/docs/button.md
+node_modules/@yuhpapayuh/lab-ds/dist/docs/badge.md
+node_modules/@yuhpapayuh/lab-ds/dist/docs/product-card.md
+```
+
+Changes between versions are in [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
