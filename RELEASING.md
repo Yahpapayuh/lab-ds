@@ -12,9 +12,9 @@
 
 CI builds a beta package on every push to `develop`, but never publishes it.
 
-The `Beta snapshot package` job in `.github/workflows/ci.yml` runs only after the `check` job (lint, typecheck, test, build) passes. It then:
+This lives in `.github/workflows/beta.yml`. It first runs the checks from `ci.yml` (lint, typecheck, test, build) as a reusable workflow, and its `Beta snapshot package` job runs only after they pass. That job:
 
-1. Skips if there are no pending changesets in `.changeset/`.
+1. Is skipped if there are no pending changesets in `.changeset/` (the `Check for pending changesets` job counts them).
 2. In the CI checkout only, sets `snapshot.useCalculatedVersion: true` and `snapshot.prereleaseTemplate: "{tag}.<GITHUB_RUN_NUMBER>"` in `.changeset/config.json`.
 3. Runs `npx changeset version --snapshot beta`, which bumps to the next calculated version, e.g. `1.0.1-beta.42`.
 4. Checks the version matches `x.y.z-beta.<run number>`, builds, and packs it.
