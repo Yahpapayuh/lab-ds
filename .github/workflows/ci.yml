@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A newer push to the same PR cancels the run still in progress.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      # Reads the pnpm version from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # tsup's treeshake option drops the banner and breaks Next.js App Router consumers.
+      - name: Check "use client" banner
+        run: |
+          for f in packages/ui/dist/index.js packages/ui/dist/index.cjs; do
+            first=$(head -1 "$f")
+            case "$first" in
+              *'"use client"'*|*"'use client'"*) echo "ok: $f" ;;
+              *) echo "::error file=$f::first line is not \"use client\": $first"; exit 1 ;;
+            esac
+          done
+
+      - name: Check published files
+        run: |
+          pnpm pack:dry
+          test -f packages/ui/dist/theme.css || { echo "::error::dist/theme.css missing"; exit 1; }
